@@ -1,13 +1,19 @@
 """Ciclo comercial completo no navegador (Chromium) contra crm/test/local-server.mjs.
-Uso: node crm/test/local-server.mjs 8787 &   depois   python3 crm/test/ciclo_test.py [pasta_de_capturas]
+Uso: reinicie o servidor local (node crm/test/local-server.mjs 8787 &) e rode
+     python3 crm/test/ciclo_test.py [pasta_de_capturas]
 
-Roteiro pedido pela diretoria:
+Roteiro:
  1. Importar dois condomínios diferentes com o mesmo e-mail de administradora.
- 2. Agendar um retorno para hoje e conferir no painel.
- 3. Proposta sem retorno mostra "Agendar retorno" sem bloquear o salvamento.
- 4. Contrato de R$ 1.500 (digitado "1.500"), duas parcelas de R$ 750, recebimento de uma, saldo R$ 750.
- 5. Fechar e abrir o sistema e conferir a gravação.
- 6. Dois perfis: compartilhar um serviço mantém o restante da carteira privado.
+ 2. Próximo contato de relacionamento para hoje aparece no painel.
+ 3. Duas oportunidades para o mesmo condomínio; uma em parceria com o Diego.
+ 4. Proposta sem decisor e sem retorno mostra o aviso, sem bloquear; com data de decisão entra em "decisão nesta semana".
+ 5. Ganhar gera contrato de R$ 1.500 ("1.500"), duas parcelas de R$ 750, recebe uma, saldo R$ 750.
+ 6. Perdida exige motivo; Adiada exige data e volta para a agenda.
+ 7. Resultados mostram taxa de ganho, origem, motivo de perda e lote para reativar.
+ 8. Mensagem pronta preenchida com o nome do contato e registrada no histórico.
+ 9. Sair e entrar de novo: tudo gravado.
+10. Diego vê só a oportunidade compartilhada com o contato do cliente; a carteira do Felipe continua privada.
+11. Celular sem rolagem lateral.
 """
 import json, os, sys, urllib.request
 from playwright.sync_api import sync_playwright, expect
@@ -55,96 +61,129 @@ def close_dialog(page):
     page.evaluate("document.getElementById('dlg').open && document.getElementById('dlg').close()")
 
 
+def save(page):
+    page.click("#form button[type=submit]")
+    expect(page.locator("#toast")).to_contain_text("Registro salvo")
+
+
 def open_lead(page, name):
     page.goto(f"{BASE}/diretoria/#carteira")
     page.locator("#leadTable button.link", has_text=name).first.click()
-    expect(page.locator("#mt")).to_have_text("Ficha comercial")
+    expect(page.locator("#mt")).to_have_text("Ficha do cliente")
+
+
+def new_opp(page, lead, service, stage, **fields):
+    open_lead(page, lead)
+    page.click("#mb button:has-text('Nova oportunidade')")
+    expect(page.locator("#mt")).to_have_text("Nova oportunidade")
+    page.select_option("select[name=service]", service)
+    page.select_option("select[name=stage]", stage)
+    for k, v in fields.items():
+        sel = f"[name={k}]"
+        if page.locator(f"select{sel}").count():
+            page.select_option(f"select{sel}", v)
+        else:
+            page.fill(sel, v)
+
+
+def open_opp(page, text):
+    page.goto(f"{BASE}/diretoria/#oportunidades")
+    page.evaluate("oppTab='Abertas';render()")
+    page.locator(".opp-card", has_text=text).first.click()
+    expect(page.locator("#mt")).to_have_text("Oportunidade")
 
 
 csv = os.path.join(OUT, "carteira-administradora.csv")
 with open(csv, "w", encoding="utf-8") as f:
     f.write("Condomínio;Síndico;Telefone;E-mail;Cidade\n")
-    f.write("Condomínio Atlântico;Marta;81 99999-1001;contato@admprime.test;Recife\n")
+    f.write("Condomínio Atlântico;Marta Lima;81 99999-1001;contato@admprime.test;Recife\n")
     f.write("Edifício Mirante do Mar;Paulo;81 99999-1002;contato@admprime.test;Recife\n")
-    f.write("Condomínio Atlântico;Marta;81 99999-1001;contato@admprime.test;Recife\n")
+    f.write("Condomínio Atlântico;Marta Lima;81 99999-1001;contato@admprime.test;Recife\n")
+    f.write("Residencial Jardins;Clara;82 98888-2003;clara@jardins.test;Maceió\n")
 
 errors = []
 with sync_playwright() as p:
     browser = p.chromium.launch()
-
     get("/__test/bootstrap")
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=BASE)
     pf = ctx.new_page()
     pf.on("pageerror", lambda e: errors.append(str(e)))
     activate(pf, last_link("casanova@durarengenharia.com.br"), "Senha-Felipe-2026")
     login(pf, "casanova@durarengenharia.com.br", "Senha-Felipe-2026")
+    today = pf.evaluate("day(0)")
+    in2 = pf.evaluate("day(2)")
     pf.click("#accessManager")
     pf.click("[data-invite=diego]")
     expect(pf.locator("#inviteStatus")).to_contain_text("Convite encaminhado")
     pf.click("#close")
 
-    # 1. Importação com e-mail de administradora repetido
+    # 1. Importação
     pf.goto(f"{BASE}/diretoria/#carteira")
     pf.click("button:has-text('Importar planilha')")
     pf.set_input_files("input[name=sheet]", csv)
     pf.click("button:has-text('Ler planilha')")
-    expect(pf.locator("#preview")).to_contain_text("2 novos")
+    expect(pf.locator("#preview")).to_contain_text("3 novos")
     expect(pf.locator("#preview")).to_contain_text("1 repetidos")
     expect(pf.locator("#preview")).to_contain_text("2 para conferir")
-    expect(pf.locator(".import-check")).to_contain_text("Mesmo e-mail em condomínios diferentes")
     pf.screenshot(path=f"{OUT}/ciclo-1-importacao.png")
     pf.click("#importNow")
-    expect(pf.locator("#leadTable")).to_contain_text("Condomínio Atlântico")
     expect(pf.locator("#leadTable")).to_contain_text("Edifício Mirante do Mar")
     expect(pf.locator("#leadTable")).to_contain_text("Conferir e-mail")
-    ok("Importação: dois condomínios com o mesmo e-mail entram, marcados para conferir; a linha idêntica é ignorada")
+    ok("Importação: dois condomínios com o mesmo e-mail entram marcados para conferir; a linha idêntica é ignorada")
 
-    # 2. Retorno para hoje aparece no painel
-    open_lead(pf, "Condomínio Atlântico")
-    pf.fill("textarea[name=result]", "Síndica pediu para falar depois da reunião do conselho")
-    pf.select_option("select[name=stage]", "Contato realizado")
-    pf.fill("input[name=task]", "Ligar para a síndica após a reunião do conselho")
-    today = pf.evaluate("day(0)")
+    # 2. Relacionamento: próximo contato hoje
+    open_lead(pf, "Residencial Jardins")
+    pf.fill("textarea[name=result]", "Conversamos no curso de síndicos")
+    pf.fill("input[name=task]", "Mandar mensagem de reativação")
     pf.fill("input[name=next]", today)
-    pf.click("#form button[type=submit]")
-    expect(pf.locator("#toast")).to_contain_text("Registro salvo")
+    save(pf)
     pf.goto(f"{BASE}/diretoria/#painel")
-    item = pf.locator(".agenda-group.today .agenda-item").first
+    expect(pf.locator(".agenda-group.today")).to_contain_text("Residencial Jardins")
+    ok("Próximo contato de relacionamento marcado para hoje aparece em 'Quem preciso contatar hoje'")
+
+    # 3. Duas oportunidades para o mesmo condomínio
+    new_opp(pf, "Condomínio Atlântico", "Inspeção de fachada", "Demanda identificada",
+            task="Ligar para a síndica após a reunião do conselho", next=today, origin="Indicação",
+            reason="Conselho vai discutir a fachada na próxima reunião", estimate="1.500")
+    expect(pf.locator("#stageGuide")).to_contain_text("Avança quando o contato confirma")
+    save(pf)
+    new_opp(pf, "Condomínio Atlântico", "Plano de manutenção", "Proposta em decisão", origin="Indicação", proposed="3.200,00")
+    pf.check("[data-partner=diego]")
+    expect(pf.locator("#returnHint")).to_contain_text("Toda proposta da DURAR sai com decisor")
+    save(pf)
+    pf.goto(f"{BASE}/diretoria/#painel")
+    item = pf.locator(".agenda-group.today .agenda-item", has_text="Inspeção de fachada")
     expect(item).to_contain_text("Condomínio Atlântico")
     expect(item).to_contain_text("Ligar para a síndica após a reunião do conselho")
     expect(item).to_contain_text("Hoje")
-    pf.screenshot(path=f"{OUT}/ciclo-2-painel-hoje.png")
-    item.click()
-    expect(pf.locator(".followup")).to_contain_text("Retorno combinado · Hoje")
-    expect(pf.locator("textarea[name=result]")).to_be_visible()
-    expect(pf.locator(".detail")).to_contain_text("Contato registrado · Síndica pediu")
-    close_dialog(pf)
-    ok("Retorno de hoje aparece no painel como 'Condomínio Atlântico · Ligar para a síndica... · Hoje' e abre a ficha para registrar o resultado")
+    expect(pf.locator("section.agenda", has_text="Oportunidades sem próxima ação")).to_contain_text("Plano de manutenção")
+    ok("Duas oportunidades para o mesmo condomínio; a de hoje aparece no painel e a proposta sem retorno cai em 'sem próxima ação'")
 
-    # 3. Proposta sem retorno: aviso discreto, salva normalmente
-    open_lead(pf, "Edifício Mirante do Mar")
-    pf.select_option("select[name=stage]", "Proposta enviada")
-    expect(pf.locator("#returnHint")).to_be_visible()
-    pf.fill("input[name=estimate]", "1.500")
-    pf.click("#form button[type=submit]")
-    expect(pf.locator("#toast")).to_contain_text("Registro salvo")
-    expect(pf.locator("#leadTable")).to_contain_text("Agendar retorno")
-    expect(pf.locator("#leadTable")).to_contain_text("R$ 1.500,00")
+    # 4. Proposta com decisor e data de decisão
+    open_opp(pf, "Plano de manutenção")
+    pf.fill("input[name=decider]", "Conselho consultivo")
+    pf.fill("input[name=decisionDate]", in2)
+    pf.fill("input[name=task]", "Apresentar a proposta à síndica")
+    pf.fill("input[name=next]", in2)
+    expect(pf.locator("#returnHint")).to_be_hidden()
+    save(pf)
     pf.goto(f"{BASE}/diretoria/#painel")
-    expect(pf.locator(".agenda-group.missing")).to_contain_text("Edifício Mirante do Mar")
-    ok("Proposta sem data mostra 'Agendar retorno' sem bloquear; potencial '1.500' gravado como R$ 1.500,00")
+    expect(pf.locator("section.agenda", has_text="Propostas com decisão nesta semana")).to_contain_text("Conselho consultivo")
+    pf.screenshot(path=f"{OUT}/ciclo-2-painel.png", full_page=True)
+    ok("Proposta com decisor e data de decisão aparece em 'Propostas com decisão nesta semana'")
 
-    # 4. Contrato de R$ 1.500 a partir da ficha, parcelas e recebimento
-    open_lead(pf, "Condomínio Atlântico")
-    pf.click("button:has-text('Novo serviço deste cliente')")
+    # 5. Ganhar: contrato, parcelas e saldo
+    open_opp(pf, "Inspeção de fachada")
+    pf.click("#mb button:has-text('Ganhou')")
     expect(pf.locator("#mt")).to_have_text("Novo contrato")
+    expect(pf.locator("input[name=dealValue]")).to_have_value("1.500,00")
     pf.fill("input[name=dealValue]", "1.500")
-    pf.click("#form button[type=submit]")
-    expect(pf.locator("#toast")).to_contain_text("Registro salvo")
+    save(pf)
     close_dialog(pf)
-    pf.goto(f"{BASE}/diretoria/#carteira")
-    row = pf.locator("#leadTable tr", has_text="Condomínio Atlântico")
-    expect(row).to_contain_text("Ganha")
+    pf.goto(f"{BASE}/diretoria/#oportunidades")
+    pf.evaluate("oppTab='Ganha';render()")
+    expect(pf.locator("#content")).to_contain_text("Inspeção de fachada")
     pf.goto(f"{BASE}/diretoria/#contratos")
     pf.locator("#content tr.line", has_text="Condomínio Atlântico").first.click()
     expect(pf.locator(".crm-contract")).to_contain_text("R$ 1.500,00")
@@ -154,77 +193,112 @@ with sync_playwright() as p:
         pf.fill("input[name=value]", "750")
         if label == "Entrada":
             pf.fill("input[name=receipt]", "750,00")
-        pf.click("#form button[type=submit]")
-        expect(pf.locator("#toast")).to_contain_text("Registro salvo")
+        save(pf)
         close_dialog(pf)
         pf.goto(f"{BASE}/diretoria/#contratos")
         pf.locator("#content tr.line", has_text="Condomínio Atlântico").first.click()
-    expect(pf.locator("#mb")).to_contain_text("Entrega do laudo")
-    expect(pf.locator("#mb")).to_contain_text("Recebida")
-    table_text = pf.locator("#mb").inner_text().replace("\xa0", " ")
-    assert table_text.count("R$ 750,00") >= 3, table_text
+    txt = pf.locator("#mb").inner_text().replace("\xa0", " ")
+    assert txt.count("R$ 750,00") >= 3 and "Recebida" in txt, txt
     close_dialog(pf)
     pf.goto(f"{BASE}/diretoria/#painel")
-    saldo = pf.locator(".metric", has_text="Saldo a receber")
-    recebido = pf.locator(".metric", has_text="Recebido")
-    expect(saldo).to_contain_text("R$ 750,00")
-    expect(recebido).to_contain_text("R$ 750,00")
-    pf.screenshot(path=f"{OUT}/ciclo-4-painel-financeiro.png")
-    ok("Contrato digitado como '1.500' vira R$ 1.500,00, marca a ficha como Ganha; 2 parcelas de R$ 750, uma recebida, saldo R$ 750,00")
+    expect(pf.locator(".metric", has_text="Saldo a receber")).to_contain_text("R$ 750,00")
+    expect(pf.locator(".metric", has_text="Recebido")).to_contain_text("R$ 750,00")
+    ok("Ganhou: contrato de R$ 1.500,00 gerado da oportunidade, 2 parcelas de R$ 750, uma recebida, saldo R$ 750,00")
 
-    # 5. Fechar e abrir de novo
+    # 6. Perdida exige motivo; Adiada exige data e volta para a agenda
+    new_opp(pf, "Edifício Mirante do Mar", "Laudo técnico", "Perdida", origin="Prospecção ativa", estimate="2.000")
+    pf.click("#form button[type=submit]")
+    expect(pf.locator("#err")).to_contain_text("Informe o motivo da perda")
+    pf.select_option("select[name=lossReason]", "Preço")
+    save(pf)
+    new_opp(pf, "Edifício Mirante do Mar", "Inspeção predial", "Adiada", origin="Prospecção ativa")
+    pf.click("#form button[type=submit]")
+    expect(pf.locator("#err")).to_contain_text("Informe quando retomar")
+    pf.fill("input[name=resumeOn]", today)
+    pf.fill("input[name=resumeNote]", "Depois da assembleia de orçamento")
+    save(pf)
+    pf.goto(f"{BASE}/diretoria/#painel")
+    expect(pf.locator(".agenda-group.today")).to_contain_text("Retomar conversa · Depois da assembleia de orçamento")
+    ok("Perdida exige motivo; Adiada exige data e volta para a agenda no dia de retomar")
+
+    # 7. Resultados
+    pf.goto(f"{BASE}/diretoria/#resultados")
+    expect(pf.locator(".metric", has_text="Taxa de ganho")).to_contain_text("50%")
+    expect(pf.locator("section.panel", has_text="De onde vêm as vendas")).to_contain_text("Indicação")
+    expect(pf.locator("section.panel", has_text="Por que perdemos")).to_contain_text("Preço")
+    expect(pf.locator("section.panel", has_text="quem reativar")).to_contain_text("Próximo lote de 20")
+    pf.screenshot(path=f"{OUT}/ciclo-3-resultados.png", full_page=True)
+    ok("Resultados: taxa de ganho 50%, vendas por origem, motivo de perda e lote para reativar")
+
+    # 8. Mensagem pronta
+    open_opp(pf, "Plano de manutenção")
+    pf.click("#mb button:has-text('Mensagem pronta')")
+    expect(pf.locator("#mt")).to_have_text("Mensagem pronta")
+    expect(pf.locator("#msgText")).to_contain_text("Marta")
+    expect(pf.locator("#msgWa")).to_be_visible()
+    pf.screenshot(path=f"{OUT}/ciclo-4-mensagem.png")
+    pf.click("#msgCopy")
+    expect(pf.locator("#msgStatus")).to_contain_text("Registrado no histórico")
+    close_dialog(pf)
+    open_opp(pf, "Plano de manutenção")
+    expect(pf.locator("#mb")).to_contain_text("Mensagem · ")
+    close_dialog(pf)
+    ok("Mensagem pronta preenchida com o nome da síndica, com WhatsApp e cópia; envio registrado no histórico")
+
+    # 9. Persistência
     pf.click("#logout")
-    expect(pf.get_by_role("heading", name="Área da Diretoria")).to_be_visible()
     ctx.close()
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
     pf = ctx.new_page()
     pf.on("pageerror", lambda e: errors.append(str(e)))
     login(pf, "casanova@durarengenharia.com.br", "Senha-Felipe-2026")
     expect(pf.locator(".metric", has_text="Saldo a receber")).to_contain_text("R$ 750,00")
-    pf.goto(f"{BASE}/diretoria/#carteira")
-    expect(pf.locator("#leadTable")).to_contain_text("Edifício Mirante do Mar")
-    expect(pf.locator("#leadTable")).to_contain_text("Ganha")
-    ok("Saí, fechei o navegador e entrei de novo: carteira, contrato, parcelas e saldo continuam gravados")
+    pf.goto(f"{BASE}/diretoria/#oportunidades")
+    expect(pf.locator(".board")).to_contain_text("Plano de manutenção")
+    pf.screenshot(path=f"{OUT}/ciclo-5-quadro.png")
+    ok("Saí e entrei de novo: carteira, oportunidades, contrato, parcelas e saldo continuam gravados")
 
-    # 6. Dois perfis: serviço compartilhado com Diego, restante privado
-    pf.goto(f"{BASE}/diretoria/#contratos")
-    pf.click("button:has-text('Novo contrato')")
-    pf.select_option("select[name=leadId]", label="Edifício Mirante do Mar · Paulo")
-    pf.check("[data-partner=diego]")
-    pf.fill("input[name=dealValue]", "3.200,00")
-    pf.click("#form button[type=submit]")
-    expect(pf.locator("#toast")).to_contain_text("Registro salvo")
-    close_dialog(pf)
-
+    # 10. Diego
     dctx = browser.new_context(viewport={"width": 1440, "height": 900})
     pd = dctx.new_page()
     pd.on("pageerror", lambda e: errors.append(str(e)))
     activate(pd, last_link("carvalho@durarengenharia.com.br"), "Senha-Diego-2026")
     login(pd, "carvalho@durarengenharia.com.br", "Senha-Diego-2026")
-    pd.goto(f"{BASE}/diretoria/#contratos")
-    expect(pd.locator("#content")).to_contain_text("Edifício Mirante do Mar")
-    expect(pd.locator("#content")).not_to_contain_text("Condomínio Atlântico")
-    pd.locator("#content tr.line", has_text="Edifício Mirante do Mar").first.click()
-    expect(pd.locator(".crm-contract")).to_contain_text("Serviço em parceria")
-    expect(pd.locator(".crm-contract")).to_contain_text("81 99999-1002")
-    close_dialog(pd)
+    pd.goto(f"{BASE}/diretoria/#oportunidades")
+    expect(pd.locator(".board")).to_contain_text("Plano de manutenção")
+    expect(pd.locator(".board")).not_to_contain_text("Inspeção de fachada")
+    expect(pd.locator(".board")).not_to_contain_text("Mirante")
+    pd.locator(".opp-card", has_text="Plano de manutenção").click()
+    expect(pd.locator(".followup")).to_contain_text("Marta Lima")
+    expect(pd.locator(".followup")).to_contain_text("Oportunidade de Felipe Casa Nova")
+    expect(pd.locator("#mb button:has-text('Ganhou')")).to_have_count(0)
+    pd.fill("input[name=task]", "Visita técnica com o Diego")
+    save(pd)
     pd.goto(f"{BASE}/diretoria/#carteira")
-    expect(pd.locator("#leadTable")).not_to_contain_text("Condomínio Atlântico")
-    expect(pd.locator("#leadTable")).not_to_contain_text("Mirante")
+    expect(pd.locator("#leadTable")).not_to_contain_text("Atlântico")
+    expect(pd.locator("#leadTable")).not_to_contain_text("Jardins")
     pd.goto(f"{BASE}/diretoria/#painel")
-    expect(pd.locator(".agenda")).not_to_contain_text("Atlântico")
-    ok("Diego vê só o serviço compartilhado com os dados de contato; a carteira e a agenda do Felipe continuam privadas")
+    expect(pd.locator("#content")).not_to_contain_text("Residencial Jardins")
+    pf.reload()
+    pf.goto(f"{BASE}/diretoria/#oportunidades")
+    pf.locator(".opp-card", has_text="Plano de manutenção").click()
+    expect(pf.locator("input[name=task]")).to_have_value("Visita técnica com o Diego")
+    close_dialog(pf)
+    ok("Diego vê só a oportunidade compartilhada, com o contato da síndica, e atualiza o próximo passo; carteira e agenda do Felipe continuam privadas")
 
-    # Celular: painel sem rolagem lateral
+    # 11. Celular
     mctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     pm = mctx.new_page()
+    pm.on("pageerror", lambda e: errors.append(str(e)))
     login(pm, "casanova@durarengenharia.com.br", "Senha-Felipe-2026")
+    for hsh in ["painel", "oportunidades", "resultados", "carteira"]:
+        pm.goto(f"{BASE}/diretoria/#{hsh}")
+        pm.wait_for_timeout(300)
+        assert not pm.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"), hsh
     pm.goto(f"{BASE}/diretoria/#painel")
     pm.wait_for_timeout(300)
-    assert not pm.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
-    pm.screenshot(path=f"{OUT}/ciclo-celular-painel.png", full_page=True)
-    ok("Painel no celular sem rolagem lateral")
-
+    pm.screenshot(path=f"{OUT}/ciclo-6-celular.png", full_page=True)
+    ok("Painel, oportunidades, resultados e carteira no celular sem rolagem lateral")
     browser.close()
 
 assert not errors, "Erros de JavaScript: " + "; ".join(errors)

@@ -35,9 +35,16 @@ Depois de mudar uma variável, é preciso publicar de novo (redeploy) para valer
   quebrava a página de ativação do convite. Renomeada para `historyBlock()`.
 - Limite de 4 MB por anexo (a Vercel aceita até 4,5 MB por envio), com aviso na tela.
 - Nome exibido: "Felipe Casa Nova".
-- Painel "Com quem falar hoje": retornos atrasados, de hoje e próximos (cliente, atividade combinada e data);
-  clicar abre a ficha com o retorno combinado e o campo "Resultado do contato de hoje".
-- Aviso discreto "Agendar retorno" para fichas em Proposta enviada ou Em negociação sem data (não bloqueia).
+- Modelo comercial: Carteira (clientes) → Oportunidades (um serviço em negociação) → Contratos.
+  Funil: Demanda identificada → Oportunidade qualificada → Escopo em definição → Proposta em decisão,
+  com desfechos Ganha (gera o contrato), Perdida (exige motivo) e Adiada (exige data de retomada).
+- Oportunidade compartilhada por sócio (regra no servidor, `access.mjs`): o sócio marcado vê a oportunidade
+  e o contato do cliente; a carteira do dono continua privada. Só o dono gera o contrato.
+- Painel: Quem preciso contatar hoje, Propostas com decisão nesta semana, Oportunidades sem próxima ação,
+  funil com quantidade e valor por etapa. Página Resultados: taxa de ganho, ticket, ciclo, conversão
+  por etapa, origem, serviço, motivos de perda e lote de 20 contatos para reativar.
+- Mensagens prontas (WhatsApp, e-mail, cópia) preenchidas com o nome do contato, registradas no histórico.
+- Tela de entrada redesenhada (login e ativação).
 - Importação: mesmo e-mail em condomínios diferentes entra nos dois, marcado "Conferir e-mail".
 - Valores em reais padronizados: 1500, 1.500 e 1.500,00 viram R$ 1.500,00.
 

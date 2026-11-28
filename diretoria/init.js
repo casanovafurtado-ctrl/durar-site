@@ -1,7 +1,13 @@
 let sessionUser;
-function showLogin(){
+const authIcons={mail:'M4 6h16v12H4zM4.5 6.5 12 12.5l7.5-6',lock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',eye:'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z'};
+const authIcon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+authIcons[k]+'"/></svg>';
+function authField(label,name,type,auto,extra=''){return '<label class="auth-field">'+label+'<span class="auth-input">'+authIcon(type==='email'?'mail':'lock')+'<input type="'+type+'" name="'+name+'" autocomplete="'+auto+'" '+extra+' required>'+(type==='password'?'<button type="button" class="auth-eye" aria-label="Mostrar senha" onclick="const i=this.previousElementSibling;i.type=i.type===\'password\'?\'text\':\'password\';this.setAttribute(\'aria-label\',i.type===\'password\'?\'Mostrar senha\':\'Ocultar senha\')">'+authIcon('eye')+'</button>':'')+'</span></label>'}
+function authShell(title,sub,formHtml,help){
  document.body.classList.add('sign-in');
- document.querySelector('main').innerHTML='<section class="login-card"><img src="./durar-azul.svg" alt="DURAR Consultoria e Engenharia"><h1>Área da Diretoria</h1><p>Acesse sua carteira de clientes e serviços.</p><form id="login"><label>E-mail corporativo<input type="email" name="email" autocomplete="username" required></label><label>Senha<input type="password" name="password" autocomplete="current-password" required></label><button class="btn primary">Entrar</button><p id="feedback" role="status"></p></form></section>';
+ document.querySelector('main').innerHTML='<section class="auth"><aside class="auth-art"><img class="auth-logo" src="./durar-branca.svg" alt="DURAR Consultoria e Engenharia"><div class="auth-copy"><span class="auth-eyebrow"><i></i>ÁREA RESTRITA DA DIRETORIA</span><h2>Carteira, oportunidades e contratos da DURAR num só lugar.</h2><ul><li>Com quem falar hoje</li><li>Propostas em decisão</li><li>Parcelas a receber</li></ul></div><img class="auth-blueprint" src="edificio.svg" alt=""><small class="auth-foot">DURAR Consultoria e Engenharia · Recife, PE</small></aside><div class="auth-main"><div class="login-card"><img class="auth-mark" src="./durar-azul.svg" alt="DURAR"><h1>'+title+'</h1><p class="auth-sub">'+sub+'</p>'+formHtml+'<p class="auth-help">'+help+'</p></div><a class="auth-back" href="/">← Voltar ao site da DURAR</a></div></section>'
+}
+function showLogin(){
+ authShell('Área da Diretoria','Entre com seu e-mail corporativo da DURAR.','<form id="login">'+authField('E-mail corporativo','email','email','username','placeholder="nome@durarengenharia.com.br"')+authField('Senha','password','password','current-password')+'<button class="btn primary">Entrar</button><p id="feedback" role="status"></p></form>','Primeiro acesso? Use o link do convite que chegou no seu e-mail. Esqueceu a senha? Fale com o Felipe para receber um novo acesso.');
  $('#login').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;try{const r=await fetch('./api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});if(r.ok){location.reload();return}$('#feedback').textContent=r.status===429?'Aguarde alguns minutos para tentar novamente.':r.status===401?'Confira seu e-mail e senha.':'Acesso indisponível. Tente novamente em instantes.'}catch{$('#feedback').textContent='Verifique sua conexão.'}finally{b.disabled=false}}
 }
 (async()=>{try{
@@ -23,8 +29,7 @@ function openInvites(){
  })
 }
 function showActivation(token){
- document.body.classList.add('sign-in');
- document.querySelector('main').innerHTML='<section class="login-card"><img src="./durar-azul.svg" alt="DURAR"><h1>Ativar meu acesso</h1><p>Escolha uma senha com pelo menos 12 caracteres.</p><form id="activate"><label>Nova senha<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="256" required></label><label>Confirmar senha<input type="password" name="confirm" autocomplete="new-password" required></label><button class="btn primary">Ativar acesso</button><p id="feedback" role="status"></p></form></section>';
+ authShell('Ativar meu acesso','Escolha uma senha com pelo menos 12 caracteres. Ela vale só para o CRM.','<form id="activate">'+authField('Nova senha','password','password','new-password','minlength="12" maxlength="256"')+authField('Confirmar senha','confirm','password','new-password')+'<button class="btn primary">Ativar acesso</button><p id="feedback" role="status"></p></form>','Dica: use uma frase fácil de lembrar, como três palavras e um número.');
  $('#activate').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button'),password=f.elements.password.value;
   if(password!==f.elements.confirm.value){$('#feedback').textContent='As senhas precisam coincidir.';return}
   b.disabled=true;try{const r=await fetch('./api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token_hash:token,password})});
