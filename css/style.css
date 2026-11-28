@@ -215,8 +215,8 @@ button{ font-family:inherit; cursor:pointer; }
 .hero .container{ position:relative; z-index:1; }
 .hero .container{
   display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:56px;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(40px, 5vw, 80px);
   align-items:center;
 }
 .hero h1{ margin-bottom:22px; }
@@ -225,7 +225,7 @@ button{ font-family:inherit; cursor:pointer; }
   color:var(--primary);
   position:relative;
 }
-.hero-sub{ font-size:1.15rem; max-width:520px; margin-bottom:34px; }
+.hero-sub{ font-size:1.15rem; max-width:600px; margin-bottom:34px; }
 .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:0; }
 .hero-meta{
   display:flex; gap:28px; flex-wrap:wrap;
@@ -233,19 +233,18 @@ button{ font-family:inherit; cursor:pointer; }
 }
 .hero-meta strong{ color:var(--primary); font-size:.95rem; display:block; font-family:var(--font-display); }
 
-.hero h1{ text-wrap:balance; max-width:15ch; }
+.hero h1{ text-wrap:balance; }
 .hero-visual{ position:relative; }
 .hero-panel{
   position:relative; overflow:hidden;
   background:linear-gradient(160deg, #10303F 0%, var(--bg-dark) 62%);
   color:#fff; border-radius:16px; padding:40px 40px 30px;
   box-shadow:var(--shadow-lg);
-  max-width:560px; margin-left:auto;
 }
 .hero-panel-mark{ position:absolute; right:-70px; top:-70px; width:280px; opacity:.06; pointer-events:none; }
 .hero-panel .eyebrow{ color:var(--primary-light); }
 .hero-panel .eyebrow::before{ background:var(--primary-light); }
-.hero-panel-lead{ font-family:var(--font-display); font-size:1.45rem; line-height:1.25; color:#fff; font-weight:600; margin:14px 0 26px; max-width:24ch; }
+.hero-panel-lead{ font-family:var(--font-display); font-size:1.45rem; line-height:1.25; color:#fff; font-weight:600; margin:14px 0 26px; max-width:30ch; }
 .hero-directors{ display:flex; flex-direction:column; gap:14px; padding-bottom:26px; border-bottom:1px solid rgba(255,255,255,.12); }
 .hero-directors li{ display:flex; align-items:center; gap:14px; }
 .hero-directors img{ width:52px; height:52px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2px solid rgba(255,255,255,.18); flex:none; }
