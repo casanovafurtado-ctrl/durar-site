@@ -83,6 +83,7 @@ button{ font-family:inherit; cursor:pointer; }
 
 .section{ padding:112px 0; }
 .section-alt{ background:var(--bg-alt); }
+.section-alt + .section-alt, .section:not(.section-alt) + .section:not(.section-alt){ padding-top:24px; }
 @media (max-width:780px){ .section{ padding:72px 0; } }
 
 .section-head{ max-width:640px; margin-bottom:56px; }
@@ -225,28 +226,57 @@ button{ font-family:inherit; cursor:pointer; }
   position:relative;
 }
 .hero-sub{ font-size:1.15rem; max-width:520px; margin-bottom:34px; }
-.hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px; }
+.hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:0; }
 .hero-meta{
   display:flex; gap:28px; flex-wrap:wrap;
   font-family:var(--font-mono); font-size:.78rem; color:var(--ink-faint);
 }
 .hero-meta strong{ color:var(--primary); font-size:.95rem; display:block; font-family:var(--font-display); }
 
+.hero h1{ text-wrap:balance; max-width:15ch; }
 .hero-visual{ position:relative; }
-.logo-anim-card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:48px;
+.hero-panel{
+  position:relative; overflow:hidden;
+  background:linear-gradient(160deg, #10303F 0%, var(--bg-dark) 62%);
+  color:#fff; border-radius:16px; padding:40px 40px 30px;
   box-shadow:var(--shadow-lg);
-  display:flex; align-items:center; justify-content:center;
+  max-width:560px; margin-left:auto;
 }
-.logo-anim-video{ width:100%; height:auto; max-width:420px; display:block; }
+.hero-panel-mark{ position:absolute; right:-70px; top:-70px; width:280px; opacity:.06; pointer-events:none; }
+.hero-panel .eyebrow{ color:var(--primary-light); }
+.hero-panel .eyebrow::before{ background:var(--primary-light); }
+.hero-panel-lead{ font-family:var(--font-display); font-size:1.45rem; line-height:1.25; color:#fff; font-weight:600; margin:14px 0 26px; max-width:24ch; }
+.hero-directors{ display:flex; flex-direction:column; gap:14px; padding-bottom:26px; border-bottom:1px solid rgba(255,255,255,.12); }
+.hero-directors li{ display:flex; align-items:center; gap:14px; }
+.hero-directors img{ width:52px; height:52px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2px solid rgba(255,255,255,.18); flex:none; }
+.hero-directors span{ font-size:.82rem; color:rgba(255,255,255,.6); line-height:1.4; }
+.hero-directors strong{ display:block; color:#fff; font-size:1rem; font-weight:600; }
+.hero-facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:24px 0 22px; }
+.hero-facts div{ min-width:0; }
+.hero-facts dt{ font-family:var(--font-mono); font-size:1.9rem; font-weight:600; color:#fff; line-height:1.1; }
+.hero-facts dd{ margin:6px 0 0; font-size:.8rem; line-height:1.35; color:rgba(255,255,255,.6); }
+.hero-panel-foot{ display:block; font-family:var(--font-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+/* Variante com a foto de campo (assets/campo.jpg) atrás do painel */
+.hero-visual.has-photo{ min-height:560px; border-radius:16px; background:url(../assets/campo.jpg) center/cover; display:flex; align-items:flex-end; padding:24px; }
+.hero-visual.has-photo .hero-panel{ background:rgba(12,31,40,.88); backdrop-filter:blur(6px); box-shadow:none; max-width:440px; margin:0; padding:28px; }
 
 @media (max-width:960px){
-  .hero{ padding:140px 0 64px; }
-  .hero .container{ grid-template-columns:1fr; }
-  .hero-visual{ order:-1; max-width:440px; margin:0 auto 8px; }
+  .hero{ padding:128px 0 64px; }
+  .hero .container{ grid-template-columns:1fr; gap:44px; }
+  .hero-ctas{ margin-bottom:0; }
+  .hero-panel{ max-width:none; margin:0; }
+}
+@media (max-width:560px){
+  .hero-ctas .btn{ flex:1 1 100%; justify-content:center; }
+  .hero-panel{ padding:30px 22px 24px; }
+  .hero-panel-lead{ font-size:1.25rem; }
+  .hero{ padding-bottom:40px; }
+  .hero h1{ max-width:none; }
+  .hero-facts{ grid-template-columns:1fr; gap:12px; }
+  .hero-facts div{ display:flex; align-items:baseline; gap:12px; }
+  .hero-facts dt{ font-size:1.5rem; min-width:72px; }
+  .hero-facts dd{ margin:0; font-size:.88rem; }
+  .hero-visual.has-photo{ min-height:0; padding:160px 12px 12px; }
 }
 
 /* ===================== VALUES / ABOUT ===================== */
@@ -490,6 +520,8 @@ button{ font-family:inherit; cursor:pointer; }
 
 /* ===================== CONTATO ===================== */
 .contact-wrap{ display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; }
+.contact-wrap > *, .form-grid > *{ min-width:0; }
+.info-row .v{ min-width:0; overflow-wrap:anywhere; }
 .contact-info-card{
   background:var(--bg-dark); color:#fff; border-radius:12px; padding:40px;
 }
@@ -520,6 +552,12 @@ textarea{ resize:vertical; min-height:120px; }
 @media (max-width:860px){
   .contact-wrap{ grid-template-columns:1fr; gap:36px; }
   .form-grid{ grid-template-columns:1fr; }
+}
+@media (max-width:520px){
+  .contact-info-card{ padding:28px 22px; }
+  .info-row{ flex-direction:column; gap:4px; }
+  .info-row .k{ width:auto; }
+  #contactForm button[type=submit]{ width:100%; }
 }
 
 /* ===================== FOOTER ===================== */
