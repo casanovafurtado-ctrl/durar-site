@@ -164,3 +164,12 @@ if (form) form.addEventListener('submit', async (e) => {
     btn.disabled = false;
   }
 });
+
+/* Resumo de serviços: abre um serviço por vez dentro de cada cartão */
+document.querySelectorAll('.svc-sum').forEach(card => {
+  card.querySelectorAll('.svc-item').forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (item.open) card.querySelectorAll('.svc-item[open]').forEach(o => { if (o !== item) o.open = false; });
+    });
+  });
+});
