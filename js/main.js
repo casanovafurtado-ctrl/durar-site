@@ -37,7 +37,7 @@ document.querySelectorAll('.svc-quote').forEach(link => {
   link.addEventListener('click', e => {
     e.stopPropagation();
     const select = document.getElementById('servico');
-    if (select) {
+    if (select && link.dataset.service) {
       select.value = link.dataset.service;
       select.classList.remove('form-highlight'); void select.offsetWidth; select.classList.add('form-highlight');
     }
@@ -58,17 +58,6 @@ numTabs.forEach(tab => {
     numPanels.forEach(p => p.classList.remove('active'));
     tab.classList.add('active');
     document.getElementById(tab.dataset.numtab).classList.add('active');
-  });
-});
-
-/* Service cards: tap-to-reveal on touch devices (hover already works via CSS) */
-document.querySelectorAll('.svc-card').forEach(card => {
-  card.addEventListener('click', () => {
-    const isActive = card.classList.contains('active');
-    document.querySelectorAll('.svc-card.active').forEach(c => {
-      if (c !== card) c.classList.remove('active');
-    });
-    card.classList.toggle('active', !isActive);
   });
 });
 
