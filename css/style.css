@@ -688,13 +688,15 @@ textarea{ resize:vertical; min-height:120px; }
 .svc-band-ctas{ display:flex; gap:12px; flex-wrap:wrap; }
 @media (max-width:640px){ .page-hero{ padding:120px 0 32px; } .svc-block{ padding:40px 0; } .svc-block-head{ gap:14px; } .svc-icon-lg{ width:46px; height:46px; } }
 
-/* ============ Texto justificado (computador e tablet) ============ */
-@media (min-width:700px){
-  .hero-sub, .about-grid p, .section-head p, .page-lead, .svc-desc, .svc-sum > p,
-  .team-more p, .faq-item p, .case-steps dd, .mv-card p, .atuacao-wrap p{
-    text-align:justify; hyphens:auto; -webkit-hyphens:auto; text-wrap:pretty;
-  }
+/* ============ Texto justificado em todo o site (computador e celular) ============ */
+p, .case-steps dd{
+  text-align:justify; text-justify:inter-word;
+  hyphens:auto; -webkit-hyphens:auto;
+  hyphenate-limit-chars:7 3 3;
 }
+/* Frases curtas e chamadas continuam alinhadas normalmente */
+.hero-panel-lead, .svc-cta p, .form-status, .footer-legal, .footer-bottom p, .crumbs, label{ text-align:left; hyphens:manual; -webkit-hyphens:manual; }
+.svc-cta p{ text-align:center; }
 
 /* Resumo de serviços: cada serviço abre ali mesmo, sem sair da página */
 .svc-item{ border-bottom:1px solid var(--line); }
@@ -712,4 +714,3 @@ textarea{ resize:vertical; min-height:120px; }
 .svc-item-more{ font-size:.82rem; color:var(--ink-faint); text-decoration:underline; text-underline-offset:3px; }
 .svc-item-more:hover{ color:var(--primary); }
 @keyframes svcOpen{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:none; } }
-@media (min-width:700px){ .svc-item-body p{ text-align:justify; hyphens:auto; -webkit-hyphens:auto; } }
