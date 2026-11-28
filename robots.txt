@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /diretoria/
 
 Sitemap: https://www.durarengenharia.com.br/sitemap.xml

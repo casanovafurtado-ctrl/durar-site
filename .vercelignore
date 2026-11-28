@@ -1,0 +1,4 @@
+# Código-fonte, testes e scripts do CRM: não vão para o ar.
+# O servidor publicado é api/diretoria.mjs + api/_lib/crm-core.mjs (gerado por crm/build.mjs).
+crm/
+node_modules/

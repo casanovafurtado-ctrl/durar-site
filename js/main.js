@@ -25,6 +25,26 @@ const mainNav = document.getElementById('mainNav');
 navToggle.addEventListener('click', () => {
   mainNav.classList.toggle('open');
 });
+/* Acesso da equipe: fecha ao clicar fora ou apertar Esc */
+const teamAccess = document.querySelector('.team-access');
+if (teamAccess) {
+  document.addEventListener('click', e => { if (teamAccess.open && !teamAccess.contains(e.target)) teamAccess.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') teamAccess.open = false; });
+}
+
+/* Solicitar proposta para este serviço: preenche o formulário de contato */
+document.querySelectorAll('.svc-quote').forEach(link => {
+  link.addEventListener('click', e => {
+    e.stopPropagation();
+    const select = document.getElementById('servico');
+    if (select) {
+      select.value = link.dataset.service;
+      select.classList.remove('form-highlight'); void select.offsetWidth; select.classList.add('form-highlight');
+    }
+    try { if (window.gtag) window.gtag('event', 'solicitar_proposta', { servico: link.dataset.service }); } catch (_) {}
+  });
+});
+
 mainNav.querySelectorAll('a').forEach(a => {
   a.addEventListener('click', () => mainNav.classList.remove('open'));
 });
