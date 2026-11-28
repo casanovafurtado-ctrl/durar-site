@@ -36,3 +36,27 @@ header{background:linear-gradient(170deg,#103a4c,#092939 68%);color:#f7fbfd}
  :root{--page-pad:14px}.top .brand img{width:117px}.profile .avatar,.profile>b{display:none}.profile .navbtn{white-space:normal}#nav .ic{width:15px;height:15px}.top #nav a{font-size:12px;gap:5px}.crumb{height:43px}.crumb time{font-size:11px}#hero{min-height:0;padding:22px 18px}#hero h1{font-size:34px}#hero p{max-width:100%;font-size:14px}#hero .blueprint{width:38%;opacity:.18}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.metric{padding:13px}.metric .row{font-size:12px;gap:6px}.metric .crm-number{font-size:26px}.split{grid-template-columns:minmax(0,1fr);gap:12px}.dashboard-col{gap:12px}.heading{padding:16px}.empty-contract{padding:24px 12px}.profile small a,.profile small button{color:white}.crm-tools input{min-width:0}.crm-tools label{flex:1 1 160px}.crm-tools{padding:12px}.heading h2{font-size:17px}
 }
 body.sign-in main{width:100%;margin:0;max-width:none;min-height:100vh}.sign-in .login-card{box-shadow:0 14px 64px #0c374212}.profile #logout{color:#d0e3e9}.sign-in{background:radial-gradient(ellipse at 24% 8%,#dcecef,transparent 65%),#f3f6f7}
+/* Painel: com quem falar hoje */
+.agenda .agenda-group{padding:4px 20px 14px}
+.agenda .agenda-group h3{display:flex;align-items:center;gap:8px;margin:6px 0 8px;font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.agenda .agenda-group h3 small{font-size:11px;font-weight:650;background:#eef3f5;border-radius:999px;padding:2px 7px;color:var(--ink)}
+.agenda .late h3{color:#aa473d}.agenda .late h3 small{background:#fce9e6;color:#aa473d}
+.agenda .today h3{color:#1d6b86}.agenda .today h3 small{background:#e3f1f6;color:#1d6b86}
+.agenda-item{display:grid;grid-template-columns:118px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:3px solid #c9d6db;border-radius:9px;padding:10px 12px;margin-bottom:8px;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.agenda-item:hover{border-color:#9fbcc7;box-shadow:0 4px 14px rgba(12,44,60,.08)}
+.agenda-item.late{border-left-color:#c4574b}.agenda-item.today{border-left-color:#1d6b86}.agenda-item.missing{border-left-color:#d08a3e;grid-template-columns:118px minmax(0,1fr)}
+.agenda-when{font-size:12.5px;font-weight:650;color:var(--muted)}
+.agenda-item.late .agenda-when{color:#aa473d}.agenda-item.today .agenda-when{color:#1d6b86}.agenda-item.missing .agenda-when{color:#9c571b}
+.agenda-main{display:grid;gap:2px;min-width:0}
+.agenda-main b{font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.agenda-main span{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.agenda-stage{font-size:11.5px;color:var(--muted);background:#f2f6f7;border-radius:5px;padding:3px 7px;white-space:nowrap}
+@media(max-width:520px){.agenda .agenda-group{padding:4px 14px 12px}.agenda-item{grid-template-columns:1fr;gap:4px}.agenda-item.missing{grid-template-columns:1fr}.agenda-stage{justify-self:start}.agenda-main b,.agenda-main span{white-space:normal}}
+/* Ficha: retorno combinado e aviso discreto */
+.followup{background:#f3f8fa;border:1px solid #d6e6ec;border-radius:9px;padding:12px 14px}
+.followup b{font-size:13.5px;color:#1d6b86}.followup p{margin:4px 0 0;font-size:13.5px;color:var(--ink)}
+.return-hint{margin:-4px 0 4px;font-size:12.5px;color:#9c571b;background:#fff6ec;border-radius:7px;padding:8px 11px}
+/* Importação: conferir e-mails repetidos */
+.import-check{background:#fff6ec;border:1px solid #f1d9bd;border-radius:9px;padding:12px 14px;margin:10px 0}
+.import-check b{font-size:13.5px;color:#9c571b}.import-check p{margin:4px 0 0;font-size:13px}
+.warn{color:#9c571b}

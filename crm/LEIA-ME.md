@@ -35,6 +35,11 @@ Depois de mudar uma variável, é preciso publicar de novo (redeploy) para valer
   quebrava a página de ativação do convite. Renomeada para `historyBlock()`.
 - Limite de 4 MB por anexo (a Vercel aceita até 4,5 MB por envio), com aviso na tela.
 - Nome exibido: "Felipe Casa Nova".
+- Painel "Com quem falar hoje": retornos atrasados, de hoje e próximos (cliente, atividade combinada e data);
+  clicar abre a ficha com o retorno combinado e o campo "Resultado do contato de hoje".
+- Aviso discreto "Agendar retorno" para fichas em Proposta enviada ou Em negociação sem data (não bloqueia).
+- Importação: mesmo e-mail em condomínios diferentes entra nos dois, marcado "Conferir e-mail".
+- Valores em reais padronizados: 1500, 1.500 e 1.500,00 viram R$ 1.500,00.
 
 ## Testes
 
@@ -42,6 +47,7 @@ Depois de mudar uma variável, é preciso publicar de novo (redeploy) para valer
 sh crm/test/run-all.sh                       # regras + servidor completo com Supabase simulado
 node crm/test/local-server.mjs 8787 &        # site + CRM localmente, imitando a Vercel
 python3 crm/test/browser_test.py /tmp/shots  # roteiro no navegador (Playwright)
+python3 crm/test/ciclo_test.py /tmp/shots    # ciclo comercial completo (reinicie o servidor local antes)
 ```
 
 Ao editar `crm/*.mjs`, rode `node crm/build.mjs` para gerar `api/_lib/crm-core.mjs` de novo.
