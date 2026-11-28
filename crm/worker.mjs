@@ -1,9 +1,9 @@
-// Adaptação Vercel: as telas (/diretoria/*.html, .js, .css, .svg) são servidas como arquivos estáticos
-// pela própria Vercel. Este servidor atende somente /diretoria/api/*. O endereço público original
-// (com o domínio da DURAR) chega pelo terceiro parâmetro, montado em api/diretoria.mjs.
+// Adaptação Vercel: as telas (/area-interna/*.html, .js, .css, .svg) são servidas como arquivos estáticos
+// pela própria Vercel. Este servidor atende somente /area-interna/api/*. O endereço público original
+// (com o domínio da DURAR) chega pelo terceiro parâmetro, montado em api/interna.mjs.
 export default {
  async fetch(request,env,url=new URL(request.url)){
-  const base='/diretoria';
+  const base='/area-interna';
   if(!url.pathname.startsWith(base+'/api/'))return new Response(null,{status:404});
   const path=url.pathname.slice(base.length);
   const bucket=env.BUCKET,deny=()=>new Response(null,{status:403});

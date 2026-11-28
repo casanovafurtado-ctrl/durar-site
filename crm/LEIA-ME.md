@@ -1,4 +1,4 @@
-# Área da Diretoria (CRM) — versão Vercel + Supabase
+# Área interna (CRM da DURAR) — versão Vercel + Supabase
 
 Adaptação do pacote original (Cloudflare Workers + R2, ver `LEIA-ME-original-cloudflare.md`) para a
 hospedagem atual do site: Vercel, com DNS no Registro.br. O domínio e o DNS não precisam mudar.
@@ -7,8 +7,8 @@ hospedagem atual do site: Vercel, com DNS no Registro.br. O domínio e o DNS nã
 
 | Parte | Onde fica |
 |---|---|
-| Telas do CRM (login, ativação, painel) | `diretoria/` — arquivos estáticos servidos pela Vercel em `/diretoria/` |
-| Servidor (login, convites, carteiras) | `api/diretoria.mjs` + `api/_lib/crm-core.mjs` (gerado) — atende `/diretoria/api/*` pela regra do `vercel.json` |
+| Telas da Área interna (login, ativação, painel) | `area-interna/` — arquivos estáticos servidos pela Vercel em `/area-interna/` (o endereço antigo `/diretoria` redireciona) |
+| Servidor (login, convites, carteiras) | `api/interna.mjs` + `api/_lib/crm-core.mjs` (gerado) — atende `/area-interna/api/*` pela regra do `vercel.json` |
 | Regras de carteira e parceria | `crm/access.mjs` — **igual ao pacote original** |
 | Login, senha e convites | Supabase Auth, projeto dedicado `durar-diretoria` |
 | Registros e anexos (substitui o R2) | Supabase, schema `private` (fora da API pública), via funções `crm_get`/`crm_put` protegidas por segredo |

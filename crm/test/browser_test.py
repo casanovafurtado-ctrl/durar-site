@@ -26,7 +26,7 @@ def last_link(to):
 
 
 def activate(page, hash_part, password):
-    page.goto(f"{BASE}/diretoria/#{hash_part}")
+    page.goto(f"{BASE}/area-interna/#{hash_part}")
     expect(page.get_by_role("heading", name="Ativar meu acesso")).to_be_visible()
     page.fill("input[name=password]", password)
     page.fill("input[name=confirm]", password)
@@ -40,8 +40,8 @@ def close_dialog(page):
 
 
 def login(page, email, password):
-    page.goto(f"{BASE}/diretoria/")
-    expect(page.get_by_role("heading", name="Área da Diretoria")).to_be_visible()
+    page.goto(f"{BASE}/area-interna/")
+    expect(page.get_by_role("heading", name="Área interna")).to_be_visible()
     page.fill("input[name=email]", email)
     page.fill("input[name=password]", password)
     page.click("button:has-text('Entrar')")
@@ -92,7 +92,7 @@ with sync_playwright() as p:
     activate(pd, last_link("carvalho@durarengenharia.com.br"), "Senha-Diego-2026")
     login(pd, "carvalho@durarengenharia.com.br", "Senha-Diego-2026")
     expect(pd.locator("#accessManager")).to_have_count(0)
-    pd.goto(f"{BASE}/diretoria/#carteira")
+    pd.goto(f"{BASE}/area-interna/#carteira")
     pd.click("button:has-text('Importar planilha')")
     pd.set_input_files("input[name=sheet]", xlsx)
     pd.click("button:has-text('Ler planilha')")
@@ -104,7 +104,7 @@ with sync_playwright() as p:
     expect(pd.locator("#leadTable")).to_contain_text("Edifício Solar")
     ok("Diego importa planilha Excel: escolha da aba, prévia, 2 novos, 1 repetido, 1 sem nome")
 
-    pd.goto(f"{BASE}/diretoria/#contratos")
+    pd.goto(f"{BASE}/area-interna/#contratos")
     pd.click("button:has-text('Novo contrato')")
     pd.select_option("select[name=leadId]", label="Condomínio Mar Azul · Ana")
     pd.check("[data-partner=felipe]")
@@ -121,11 +121,11 @@ with sync_playwright() as p:
     ok("Diego cria dois serviços pela tela: um com Felipe marcado, outro individual")
 
     # Felipe atualiza: vê só o serviço compartilhado, sem a carteira do Diego.
-    pf.goto(f"{BASE}/diretoria/#contratos")
+    pf.goto(f"{BASE}/area-interna/#contratos")
     pf.reload()
     expect(pf.locator("#content")).to_contain_text("Condomínio Mar Azul")
     expect(pf.locator("#content")).not_to_contain_text("Edifício Solar")
-    pf.goto(f"{BASE}/diretoria/#carteira")
+    pf.goto(f"{BASE}/area-interna/#carteira")
     expect(pf.locator("#leadTable")).not_to_contain_text("Mar Azul")
     ok("Felipe vê só o serviço em que foi marcado; a carteira do Diego não aparece")
 
@@ -135,35 +135,35 @@ with sync_playwright() as p:
     pl.on("pageerror", lambda e: errors.append(str(e)))
     activate(pl, last_link("luma@durarengenharia.com.br"), "Senha-Luma-20266")
     login(pl, "luma@durarengenharia.com.br", "Senha-Luma-20266")
-    pl.goto(f"{BASE}/diretoria/#contratos")
+    pl.goto(f"{BASE}/area-interna/#contratos")
     expect(pl.locator("#content")).not_to_contain_text("Mar Azul")
     overflow = pl.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
     assert not overflow, "CRM com rolagem horizontal no celular"
-    pl.goto(f"{BASE}/diretoria/#painel")
+    pl.goto(f"{BASE}/area-interna/#painel")
     pl.wait_for_timeout(400)
     pl.screenshot(path=f"{OUT}/crm-painel-celular.png", full_page=True)
     ok("Luma (no celular) não vê os serviços do Diego; CRM sem rolagem lateral no celular")
 
     # Persistência: Diego sai e entra de novo.
     pd.click("#logout")
-    expect(pd.get_by_role("heading", name="Área da Diretoria")).to_be_visible()
+    expect(pd.get_by_role("heading", name="Área interna")).to_be_visible()
     login(pd, "carvalho@durarengenharia.com.br", "Senha-Diego-2026")
-    pd.goto(f"{BASE}/diretoria/#carteira")
+    pd.goto(f"{BASE}/area-interna/#carteira")
     expect(pd.locator("#leadTable")).to_contain_text("Edifício Solar")
-    pd.goto(f"{BASE}/diretoria/#contratos")
+    pd.goto(f"{BASE}/area-interna/#contratos")
     expect(pd.locator("#content")).to_contain_text("Edifício Solar")
     pd.screenshot(path=f"{OUT}/crm-contratos-desktop.png")
     ok("Diego sai e entra de novo: carteira importada e serviços preservados")
 
     # Senha errada e convite reaproveitado.
     anon = browser.new_context().new_page()
-    anon.goto(f"{BASE}/diretoria/")
+    anon.goto(f"{BASE}/area-interna/")
     anon.fill("input[name=email]", "carvalho@durarengenharia.com.br")
     anon.fill("input[name=password]", "senha-errada-123")
     anon.click("button:has-text('Entrar')")
     expect(anon.locator("#feedback")).to_contain_text("Confira seu e-mail e senha")
     anon = anon.context.new_page()
-    anon.goto(f"{BASE}/diretoria/#{last_link('carvalho@durarengenharia.com.br')}")
+    anon.goto(f"{BASE}/area-interna/#{last_link('carvalho@durarengenharia.com.br')}")
     anon.fill("input[name=password]", "Outra-Senha-2026")
     anon.fill("input[name=confirm]", "Outra-Senha-2026")
     anon.click("button:has-text('Ativar acesso')")

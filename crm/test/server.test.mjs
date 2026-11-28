@@ -1,4 +1,4 @@
-// Teste de ponta a ponta do servidor do CRM na forma em que roda na Vercel (api/diretoria.mjs),
+// Teste de ponta a ponta do servidor do CRM na forma em que roda na Vercel (api/interna.mjs),
 // com Supabase simulado. Roda o roteiro pedido pela DURAR: primeiro acesso do Felipe, convites,
 // três carteiras separadas, parceria por serviço nos dois sentidos, revogação de anexos e persistência.
 //   node crm/test/server.test.mjs
@@ -10,7 +10,7 @@ const SECRET=crypto.randomBytes(32).toString('hex');
 const sb=createMockSupabase({secret:SECRET});
 globalThis.fetch=sb.handler;
 Object.assign(process.env,{SUPABASE_URL:sb.url,SUPABASE_PUBLISHABLE_KEY:sb.publishable,CRM_SERVER_SECRET:SECRET,LUMA_EMAIL:'luma@durarengenharia.com.br'});
-const app=(await import('../../api/diretoria.mjs')).default;
+const app=(await import('../../api/interna.mjs')).default;
 
 const ORIGIN='https://www.durarengenharia.com.br';
 const jar=()=>({c:''});
@@ -19,7 +19,7 @@ async function call(who,path,{method='GET',body,headers={},origin=ORIGIN}={}){
  if(origin&&method!=='GET')h.Origin=origin;
  if(who?.c)h.Cookie=who.c;
  if(body!==undefined&&!(body instanceof Uint8Array)){h['Content-Type']??='application/json';body=JSON.stringify(body)}
- const res=await app.fetch(new Request(ORIGIN+'/api/diretoria?p='+path,{method,headers:h,body}));
+ const res=await app.fetch(new Request(ORIGIN+'/api/interna?p='+path,{method,headers:h,body}));
  const set=res.headers.get('Set-Cookie');
  if(who&&set){const pair=set.split(';')[0];if(pair.startsWith('__Secure-durar_session='))who.c=pair.endsWith('=')?'':pair;else who.c=[who.c,pair].filter(Boolean).join('; ')}
  return res;

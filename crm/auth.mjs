@@ -1,7 +1,7 @@
 const team={felipe:{email:'casanova@durarengenharia.com.br',name:'Felipe Casa Nova'},diego:{email:'carvalho@durarengenharia.com.br',name:'Diego Carvalho'},luma:{name:'Luma Sampaio'}};
 const sessionCookie='__Secure-durar_session';
 const denied=()=>new Response(null,{status:401,headers:{'Cache-Control':'no-store'}});
-function cookie(value,seconds){return sessionCookie+'='+value+'; Path=/diretoria/; Max-Age='+seconds+'; HttpOnly; Secure; SameSite=Strict'}
+function cookie(value,seconds){return sessionCookie+'='+value+'; Path=/area-interna/; Max-Age='+seconds+'; HttpOnly; Secure; SameSite=Strict'}
 function roleFor(user,env){
  if(!user?.email_confirmed_at||!user.id)return null;
  const email=user.email?.toLowerCase();
@@ -59,7 +59,7 @@ async function inviteMember(request,env){
  return new Response(null,{status:204})
 }
 const setupName='__Secure-durar_activate';
-function setupCookie(token,age){return setupName+'='+token+'; Path=/diretoria/api/activate; Max-Age='+age+'; HttpOnly; Secure; SameSite=Strict'}
+function setupCookie(token,age){return setupName+'='+token+'; Path=/area-interna/api/activate; Max-Age='+age+'; HttpOnly; Secure; SameSite=Strict'}
 async function activate(request,env){
  const {token_hash,password}=await request.json();
  if(typeof password!=='string'||password.length<12||password.length>256)return new Response(null,{status:422});

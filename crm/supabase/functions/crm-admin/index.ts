@@ -28,7 +28,7 @@ function emailHtml(name: string, link: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #dce6ea;border-radius:12px">
 <tr><td style="padding:28px 32px 8px"><img src="${SITE}/assets/logo.png" alt="DURAR Consultoria e Engenharia" height="40" style="display:block;height:40px;width:auto"></td></tr>
 <tr><td style="padding:8px 32px 0"><h1 style="font-size:20px;margin:16px 0 8px;color:#063f5c">Área da Diretoria</h1>
-<p style="font-size:15px;line-height:1.6;margin:0 0 16px">Olá, ${esc(name)}. A diretoria da DURAR convidou você para acessar o CRM. Abra o link abaixo para escolher sua senha individual.</p></td></tr>
+<p style="font-size:15px;line-height:1.6;margin:0 0 16px">Olá, ${esc(name)}. Você foi convidado para a Área interna da DURAR. Abra o link abaixo para escolher sua senha individual.</p></td></tr>
 <tr><td style="padding:8px 32px 24px"><a href="${link}" style="display:inline-block;background:#085c84;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 24px;border-radius:6px">Ativar meu acesso</a></td></tr>
 <tr><td style="padding:0 32px 28px"><p style="font-size:13px;line-height:1.6;color:#4f6169;margin:0">O link é pessoal e vale por tempo limitado. Não encaminhe este e-mail. Se ele expirar, peça um novo convite ao administrador.</p></td></tr>
 </table>
@@ -65,8 +65,8 @@ Deno.serve(async (req) => {
   if (body.send !== false) {
     const mail = await admin.rpc("crm_mail_key", { p_secret: secret });
     if (mail.error || !mail.data) return Response.json({ error: "mail key" }, { status: 503 });
-    const link = `${SITE}/diretoria/#convite=${encodeURIComponent(data.properties.hashed_token)}`;
-    const name = String(body.name ?? "").slice(0, 80) || "diretoria";
+    const link = `${SITE}/area-interna/#convite=${encodeURIComponent(data.properties.hashed_token)}`;
+    const name = String(body.name ?? "").slice(0, 80) || "equipe";
     const sent = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${mail.data}`, "Content-Type": "application/json" },
@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
         reply_to: REPLY_TO,
         subject: "Seu acesso à Área da Diretoria da DURAR",
         html: emailHtml(name, link),
-        text: `Olá, ${name}. A diretoria da DURAR convidou você para acessar o CRM.\n\nAbra o link a seguir para escolher sua senha individual.\n${link}\n\nO link é pessoal e vale por tempo limitado. Não encaminhe este e-mail.`,
+        text: `Olá, ${name}. Você foi convidado para a Área interna da DURAR.\n\nAbra o link a seguir para escolher sua senha individual.\n${link}\n\nO link é pessoal e vale por tempo limitado. Não encaminhe este e-mail.`,
       }),
     });
     if (!sent.ok) return Response.json({ error: "mail send", status: sent.status }, { status: 502 });

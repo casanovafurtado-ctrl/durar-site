@@ -39,7 +39,7 @@ def last_link(to):
 
 
 def activate(page, hash_part, password):
-    page.goto(f"{BASE}/diretoria/#{hash_part}")
+    page.goto(f"{BASE}/area-interna/#{hash_part}")
     expect(page.get_by_role("heading", name="Ativar meu acesso")).to_be_visible()
     page.fill("input[name=password]", password)
     page.fill("input[name=confirm]", password)
@@ -48,8 +48,8 @@ def activate(page, hash_part, password):
 
 
 def login(page, email, password):
-    page.goto(f"{BASE}/diretoria/")
-    expect(page.get_by_role("heading", name="Área da Diretoria")).to_be_visible()
+    page.goto(f"{BASE}/area-interna/")
+    expect(page.get_by_role("heading", name="Área interna")).to_be_visible()
     page.fill("input[name=email]", email)
     page.fill("input[name=password]", password)
     page.click("button:has-text('Entrar')")
@@ -67,7 +67,7 @@ def save(page):
 
 
 def open_lead(page, name):
-    page.goto(f"{BASE}/diretoria/#carteira")
+    page.goto(f"{BASE}/area-interna/#carteira")
     page.locator("#leadTable button.link", has_text=name).first.click()
     expect(page.locator("#mt")).to_have_text("Ficha do cliente")
 
@@ -87,7 +87,7 @@ def new_opp(page, lead, service, stage, **fields):
 
 
 def open_opp(page, text):
-    page.goto(f"{BASE}/diretoria/#oportunidades")
+    page.goto(f"{BASE}/area-interna/#oportunidades")
     page.evaluate("oppTab='Abertas';render()")
     page.locator(".opp-card", has_text=text).first.click()
     expect(page.locator("#mt")).to_have_text("Oportunidade")
@@ -119,7 +119,7 @@ with sync_playwright() as p:
     pf.click("#close")
 
     # 1. Importação
-    pf.goto(f"{BASE}/diretoria/#carteira")
+    pf.goto(f"{BASE}/area-interna/#carteira")
     pf.click("button:has-text('Importar planilha')")
     pf.set_input_files("input[name=sheet]", csv)
     pf.click("button:has-text('Ler planilha')")
@@ -138,7 +138,7 @@ with sync_playwright() as p:
     pf.fill("input[name=task]", "Mandar mensagem de reativação")
     pf.fill("input[name=next]", today)
     save(pf)
-    pf.goto(f"{BASE}/diretoria/#painel")
+    pf.goto(f"{BASE}/area-interna/#painel")
     expect(pf.locator(".agenda-group.today")).to_contain_text("Residencial Jardins")
     ok("Próximo contato de relacionamento marcado para hoje aparece em 'Quem preciso contatar hoje'")
 
@@ -152,7 +152,7 @@ with sync_playwright() as p:
     pf.check("[data-partner=diego]")
     expect(pf.locator("#returnHint")).to_contain_text("Toda proposta da DURAR sai com decisor")
     save(pf)
-    pf.goto(f"{BASE}/diretoria/#painel")
+    pf.goto(f"{BASE}/area-interna/#painel")
     item = pf.locator(".agenda-group.today .agenda-item", has_text="Inspeção de fachada")
     expect(item).to_contain_text("Condomínio Atlântico")
     expect(item).to_contain_text("Ligar para a síndica após a reunião do conselho")
@@ -168,7 +168,7 @@ with sync_playwright() as p:
     pf.fill("input[name=next]", in2)
     expect(pf.locator("#returnHint")).to_be_hidden()
     save(pf)
-    pf.goto(f"{BASE}/diretoria/#painel")
+    pf.goto(f"{BASE}/area-interna/#painel")
     expect(pf.locator("section.agenda", has_text="Propostas com decisão nesta semana")).to_contain_text("Conselho consultivo")
     pf.screenshot(path=f"{OUT}/ciclo-2-painel.png", full_page=True)
     ok("Proposta com decisor e data de decisão aparece em 'Propostas com decisão nesta semana'")
@@ -181,10 +181,10 @@ with sync_playwright() as p:
     pf.fill("input[name=dealValue]", "1.500")
     save(pf)
     close_dialog(pf)
-    pf.goto(f"{BASE}/diretoria/#oportunidades")
+    pf.goto(f"{BASE}/area-interna/#oportunidades")
     pf.evaluate("oppTab='Ganha';render()")
     expect(pf.locator("#content")).to_contain_text("Inspeção de fachada")
-    pf.goto(f"{BASE}/diretoria/#contratos")
+    pf.goto(f"{BASE}/area-interna/#contratos")
     pf.locator("#content tr.line", has_text="Condomínio Atlântico").first.click()
     expect(pf.locator(".crm-contract")).to_contain_text("R$ 1.500,00")
     for label in ["Entrada", "Entrega do laudo"]:
@@ -195,12 +195,12 @@ with sync_playwright() as p:
             pf.fill("input[name=receipt]", "750,00")
         save(pf)
         close_dialog(pf)
-        pf.goto(f"{BASE}/diretoria/#contratos")
+        pf.goto(f"{BASE}/area-interna/#contratos")
         pf.locator("#content tr.line", has_text="Condomínio Atlântico").first.click()
     txt = pf.locator("#mb").inner_text().replace("\xa0", " ")
     assert txt.count("R$ 750,00") >= 3 and "Recebida" in txt, txt
     close_dialog(pf)
-    pf.goto(f"{BASE}/diretoria/#painel")
+    pf.goto(f"{BASE}/area-interna/#painel")
     expect(pf.locator(".metric", has_text="Saldo a receber")).to_contain_text("R$ 750,00")
     expect(pf.locator(".metric", has_text="Recebido")).to_contain_text("R$ 750,00")
     ok("Ganhou: contrato de R$ 1.500,00 gerado da oportunidade, 2 parcelas de R$ 750, uma recebida, saldo R$ 750,00")
@@ -217,12 +217,12 @@ with sync_playwright() as p:
     pf.fill("input[name=resumeOn]", today)
     pf.fill("input[name=resumeNote]", "Depois da assembleia de orçamento")
     save(pf)
-    pf.goto(f"{BASE}/diretoria/#painel")
+    pf.goto(f"{BASE}/area-interna/#painel")
     expect(pf.locator(".agenda-group.today")).to_contain_text("Retomar conversa · Depois da assembleia de orçamento")
     ok("Perdida exige motivo; Adiada exige data e volta para a agenda no dia de retomar")
 
     # 7. Resultados
-    pf.goto(f"{BASE}/diretoria/#resultados")
+    pf.goto(f"{BASE}/area-interna/#resultados")
     expect(pf.locator(".metric", has_text="Taxa de ganho")).to_contain_text("50%")
     expect(pf.locator("section.panel", has_text="De onde vêm as vendas")).to_contain_text("Indicação")
     expect(pf.locator("section.panel", has_text="Por que perdemos")).to_contain_text("Preço")
@@ -253,7 +253,7 @@ with sync_playwright() as p:
     pf.on("pageerror", lambda e: errors.append(str(e)))
     login(pf, "casanova@durarengenharia.com.br", "Senha-Felipe-2026")
     expect(pf.locator(".metric", has_text="Saldo a receber")).to_contain_text("R$ 750,00")
-    pf.goto(f"{BASE}/diretoria/#oportunidades")
+    pf.goto(f"{BASE}/area-interna/#oportunidades")
     expect(pf.locator(".board")).to_contain_text("Plano de manutenção")
     pf.screenshot(path=f"{OUT}/ciclo-5-quadro.png")
     ok("Saí e entrei de novo: carteira, oportunidades, contrato, parcelas e saldo continuam gravados")
@@ -264,7 +264,7 @@ with sync_playwright() as p:
     pd.on("pageerror", lambda e: errors.append(str(e)))
     activate(pd, last_link("carvalho@durarengenharia.com.br"), "Senha-Diego-2026")
     login(pd, "carvalho@durarengenharia.com.br", "Senha-Diego-2026")
-    pd.goto(f"{BASE}/diretoria/#oportunidades")
+    pd.goto(f"{BASE}/area-interna/#oportunidades")
     expect(pd.locator(".board")).to_contain_text("Plano de manutenção")
     expect(pd.locator(".board")).not_to_contain_text("Inspeção de fachada")
     expect(pd.locator(".board")).not_to_contain_text("Mirante")
@@ -274,13 +274,13 @@ with sync_playwright() as p:
     expect(pd.locator("#mb button:has-text('Ganhou')")).to_have_count(0)
     pd.fill("input[name=task]", "Visita técnica com o Diego")
     save(pd)
-    pd.goto(f"{BASE}/diretoria/#carteira")
+    pd.goto(f"{BASE}/area-interna/#carteira")
     expect(pd.locator("#leadTable")).not_to_contain_text("Atlântico")
     expect(pd.locator("#leadTable")).not_to_contain_text("Jardins")
-    pd.goto(f"{BASE}/diretoria/#painel")
+    pd.goto(f"{BASE}/area-interna/#painel")
     expect(pd.locator("#content")).not_to_contain_text("Residencial Jardins")
     pf.reload()
-    pf.goto(f"{BASE}/diretoria/#oportunidades")
+    pf.goto(f"{BASE}/area-interna/#oportunidades")
     pf.locator(".opp-card", has_text="Plano de manutenção").click()
     expect(pf.locator("input[name=task]")).to_have_value("Visita técnica com o Diego")
     close_dialog(pf)
@@ -292,10 +292,10 @@ with sync_playwright() as p:
     pm.on("pageerror", lambda e: errors.append(str(e)))
     login(pm, "casanova@durarengenharia.com.br", "Senha-Felipe-2026")
     for hsh in ["painel", "oportunidades", "resultados", "carteira"]:
-        pm.goto(f"{BASE}/diretoria/#{hsh}")
+        pm.goto(f"{BASE}/area-interna/#{hsh}")
         pm.wait_for_timeout(300)
         assert not pm.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"), hsh
-    pm.goto(f"{BASE}/diretoria/#painel")
+    pm.goto(f"{BASE}/area-interna/#painel")
     pm.wait_for_timeout(300)
     pm.screenshot(path=f"{OUT}/ciclo-6-celular.png", full_page=True)
     ok("Painel, oportunidades, resultados e carteira no celular sem rolagem lateral")

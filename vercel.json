@@ -1,24 +1,60 @@
 {
   "redirects": [
-    { "source": "/diretoria", "destination": "/diretoria/", "permanent": false }
+    {
+      "source": "/area-interna",
+      "destination": "/area-interna/",
+      "permanent": false
+    },
+    {
+      "source": "/diretoria",
+      "destination": "/area-interna/",
+      "permanent": false
+    },
+    {
+      "source": "/diretoria/:path*",
+      "destination": "/area-interna/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/diretoria/api/:path*", "destination": "/api/diretoria?p=:path*" }
+    {
+      "source": "/area-interna/api/:path*",
+      "destination": "/api/interna?p=:path*"
+    }
   ],
   "headers": [
     {
-      "source": "/diretoria/(.*)",
+      "source": "/area-interna/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "same-origin" },
-        { "key": "Cache-Control", "value": "no-cache" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
   ],
   "functions": {
-    "api/diretoria.mjs": { "maxDuration": 15 }
+    "api/interna.mjs": {
+      "maxDuration": 15
+    }
   },
-  "regions": ["gru1"]
+  "regions": [
+    "gru1"
+  ]
 }

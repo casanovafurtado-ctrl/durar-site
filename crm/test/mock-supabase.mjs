@@ -40,7 +40,7 @@ export function createMockSupabase({url='https://mock.supabase.test',publishable
    if(usr?.email_confirmed_at)return json({error:'already registered'},409);
    if(!usr){usr={id:crypto.randomUUID(),email};users.set(usr.id,usr)}
    const token=crypto.randomBytes(20).toString('hex');invites.set(token,{uid:usr.id});
-   if(body.send!==false)outbox.push({to:email,name:body.name,link:'https://www.durarengenharia.com.br/diretoria/#convite='+token,token});
+   if(body.send!==false)outbox.push({to:email,name:body.name,link:'https://www.durarengenharia.com.br/area-interna/#convite='+token,token});
    return json({id:usr.id,email:usr.email})
   }
   if(path==='/rest/v1/rpc/crm_get'){
