@@ -640,16 +640,17 @@ textarea{ resize:vertical; min-height:120px; }
 .state-chip{ font-family:var(--font-body); font-size:.92rem; font-weight:600; border-radius:6px; padding:8px 14px; background:#fff; border:1px solid var(--line); color:var(--ink); }
 
 /* ============ Serviços: resumo na página inicial ============ */
-.svc-sum-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.svc-sum-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; align-items:start; }
+.svc-col{ display:flex; flex-direction:column; gap:20px; min-width:0; }
 .svc-sum{ display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:12px; padding:28px; transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
 .svc-sum:hover{ border-color:var(--primary-light); box-shadow:var(--shadow-md); transform:translateY(-3px); }
 .svc-sum h3{ font-size:1.2rem; margin:0 0 8px; }
 .svc-sum > p{ font-size:.92rem; margin:0 0 16px; }
 .svc-sum ul{ display:flex; flex-direction:column; border-top:1px solid var(--line); margin-bottom:18px; }
 .svc-sum li > a{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:.92rem; font-weight:500; color:var(--ink); }
-.svc-sum li a::after{ content:"→"; color:var(--ink-faint); transition:transform .2s ease, color .2s ease; }
-.svc-sum li a:hover{ color:var(--primary); }
-.svc-sum li a:hover::after{ color:var(--primary); transform:translateX(3px); }
+.svc-sum li > a::after{ content:"→"; color:var(--ink-faint); transition:transform .2s ease, color .2s ease; }
+.svc-sum li > a:hover{ color:var(--primary); }
+.svc-sum li > a:hover::after{ color:var(--primary); transform:translateX(3px); }
 .svc-sum-more{ margin-top:auto; font-size:.88rem; font-weight:600; color:var(--primary); }
 .svc-sum-more:hover{ text-decoration:underline; }
 .svc-sum-cta{ background:var(--bg-dark); border-color:var(--bg-dark); justify-content:center; }
@@ -658,8 +659,8 @@ textarea{ resize:vertical; min-height:120px; }
 .svc-sum-cta .btn{ align-self:flex-start; }
 .svc-sum-cta:hover{ border-color:var(--bg-dark); }
 .svc-all{ text-align:center; margin-top:36px; }
-@media (max-width:1100px){ .svc-sum-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:640px){ .svc-sum-grid{ grid-template-columns:1fr; } .svc-sum{ padding:24px 22px; } }
+@media (max-width:1100px){ .svc-sum-grid{ display:flex; flex-direction:column; } .svc-col{ display:contents; } .svc-sum-cta{ order:9; } }
+@media (max-width:640px){ .svc-sum{ padding:24px 22px; } }
 
 /* ============ Página de serviços ============ */
 .page-hero{ padding:150px 0 48px; background:linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%); }
