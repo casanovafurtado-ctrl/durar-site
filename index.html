@@ -56,9 +56,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é a inspeção predial e de quanto em quanto tempo ela deve ser feita?", "acceptedAnswer": {"@type": "Answer", "text": "É a avaliação técnica do estado de conservação, do uso e da manutenção da edificação, feita conforme a ABNT NBR 16747. A periodicidade depende da idade do prédio, do tipo de uso e da legislação do município, e várias cidades já têm lei que exige inspeção periódica. A DURAR indica o prazo adequado para o seu caso."}}, {"@type": "Question", "name": "Qual a diferença entre laudo técnico e parecer técnico?", "acceptedAnswer": {"@type": "Answer", "text": "O laudo registra uma vistoria ou inspeção e chega a um diagnóstico, com causas, riscos e recomendações. O parecer é a opinião técnica fundamentada sobre uma questão específica, como a análise de documentos, de um orçamento ou de outro laudo."}}, {"@type": "Question", "name": "Quanto tempo leva para receber o laudo?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do porte da edificação e da necessidade de ensaios. O prazo de entrega é informado na proposta, antes da contratação."}}, {"@type": "Question", "name": "O que o condomínio precisa separar para a vistoria?", "acceptedAnswer": {"@type": "Answer", "text": "Ajuda muito ter em mãos projetos, manual do proprietário, plano de manutenção, histórico de reformas e laudos anteriores. Também é preciso garantir acesso às áreas técnicas, como cobertura, reservatórios e casa de máquinas."}}, {"@type": "Question", "name": "Quando fazer a inspeção em garantia?", "acceptedAnswer": {"@type": "Answer", "text": "Antes de terminar o prazo de garantia da construtora, com antecedência suficiente para registrar as falhas e notificar a construtora dentro do prazo."}}, {"@type": "Question", "name": "A DURAR atende fora de Pernambuco e Alagoas?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A DURAR atende diretamente Pernambuco, Alagoas, Rio Grande do Norte, Ceará, Paraíba, Bahia e São Paulo, e viaja para inspeções pontuais em outros estados."}}]}
@@ -109,7 +108,7 @@
   <section class="hero">
     <div class="container">
       <div class="hero-copy">
-        <span class="eyebrow">Engenharia de Durabilidade &amp; Patologia das Construções</span>
+        <span class="eyebrow">Patologia das construções e engenharia de durabilidade</span>
         <h1>Engenharia que protege o seu <em>investimento</em>.</h1>
         <p class="hero-sub">Condomínios, construtoras e indústrias lidam todos os dias com decisões que envolvem milhões de reais e a segurança das pessoas. A DURAR entrega diagnósticos precisos e soluções fundamentadas nas normas técnicas, para reduzir riscos, evitar retrabalho e aumentar a durabilidade de cada empreendimento.</p>
         <div class="hero-ctas">
@@ -189,9 +188,9 @@
   <section class="section section-alt" id="servicos">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Portfólio de Serviços</span>
-        <h2>Soluções completas de engenharia</h2>
-        <p>Cada categoria reúne o que a DURAR usa para aumentar a durabilidade, a segurança e o desempenho de uma construção.</p>
+        <span class="eyebrow">Serviços</span>
+        <h2>O que a DURAR faz</h2>
+        <p>Do diagnóstico à documentação, cada serviço parte da inspeção em campo e termina numa recomendação que o cliente consegue executar.</p>
       </div>
 
       <!-- INSPEÇÕES E DIAGNÓSTICOS -->
@@ -202,37 +201,37 @@
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></span>
             <h4>Inspeção Predial</h4>
             <p class="svc-desc">Avaliação técnica completa da edificação para identificar anomalias, riscos, falhas de manutenção e oportunidades de melhoria, contribuindo para a segurança, valorização e aumento da vida útil do patrimônio.</p>
-            <a href="#contato" class="svc-quote" data-service="Inspeção Predial">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Inspeção Predial" aria-label="Solicitar proposta de Inspeção Predial">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><polygon points="12,3 21,8 12,13 3,8"/><polyline points="3,13 12,18 21,13"/><polyline points="3,18 12,23 21,18"/></svg></span>
             <h4>Inspeções Especializadas</h4>
             <p class="svc-desc">Análise detalhada de sistemas específicos, como fachadas, estruturas, impermeabilização, reservatórios, coberturas, piscinas, SPDA e demais elementos construtivos que exigem investigação técnica aprofundada.</p>
-            <a href="#contato" class="svc-quote" data-service="Inspeções Especializadas">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Inspeções Especializadas" aria-label="Solicitar proposta de Inspeções Especializadas">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><polyline points="9,12 11,14 15,10"/></svg></span>
             <h4>Inspeção em Garantia</h4>
             <p class="svc-desc">Vistoria realizada antes do término da garantia da construtora para identificar eventuais não conformidades e assegurar que todas as pendências sejam tratadas dentro do prazo legal.</p>
-            <a href="#contato" class="svc-quote" data-service="Inspeção em Garantia">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Inspeção em Garantia" aria-label="Solicitar proposta de Inspeção em Garantia">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><line x1="11" y1="12" x2="20" y2="3"/><line x1="16" y1="7" x2="19" y2="10"/><line x1="13" y1="10" x2="16" y2="13"/></svg></span>
             <h4>Recebimento de Obras</h4>
             <p class="svc-desc">Avaliação técnica de empreendimentos recém-construídos para verificar a qualidade da execução, identificar inconformidades e garantir uma entrega mais segura ao proprietário ou condomínio.</p>
-            <a href="#contato" class="svc-quote" data-service="Recebimento de Obras">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Recebimento de Obras" aria-label="Solicitar proposta de Recebimento de Obras">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
             <h4>Vistoria Cautelar</h4>
             <p class="svc-desc">Registro técnico detalhado das condições do imóvel antes do início de obras vizinhas, reformas ou intervenções, reduzindo conflitos e oferecendo segurança jurídica às partes envolvidas.</p>
-            <a href="#contato" class="svc-quote" data-service="Vistoria Cautelar">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Vistoria Cautelar" aria-label="Solicitar proposta de Vistoria Cautelar">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="10" y1="9" x2="10" y2="15"/><line x1="14" y1="9" x2="14" y2="15"/></svg></span>
             <h4>Inspeção de Obras Paralisadas</h4>
             <p class="svc-desc">Diagnóstico das condições estruturais e construtivas de obras interrompidas, avaliando riscos e definindo estratégias seguras para retomada da execução.</p>
-            <a href="#contato" class="svc-quote" data-service="Inspeção de Obras Paralisadas">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Inspeção de Obras Paralisadas" aria-label="Solicitar proposta de Inspeção de Obras Paralisadas">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -245,13 +244,13 @@
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6"/><path d="M10 3v6l-5.5 9.5A1 1 0 0 0 5.4 20h13.2a1 1 0 0 0 .9-1.5L14 9V3"/><line x1="8" y1="14" x2="16" y2="14"/></svg></span>
             <h4>Ensaios Técnicos</h4>
             <p class="svc-desc">Realização de ensaios especializados para investigar manifestações patológicas, avaliar materiais e fornecer diagnósticos precisos baseados em evidências.</p>
-            <a href="#contato" class="svc-quote" data-service="Ensaios Técnicos">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Ensaios Técnicos" aria-label="Solicitar proposta de Ensaios Técnicos">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 1 1 16 0"/><line x1="12" y1="15" x2="15.5" y2="10.5"/><circle cx="12" cy="15" r="1"/></svg></span>
             <h4>Ensaios de Desempenho e Durabilidade</h4>
             <p class="svc-desc">Avaliações técnicas destinadas a verificar o desempenho dos sistemas construtivos, aumentar a confiabilidade das edificações e prolongar sua vida útil.</p>
-            <a href="#contato" class="svc-quote" data-service="Ensaios de Desempenho e Durabilidade">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Ensaios de Desempenho e Durabilidade" aria-label="Solicitar proposta de Ensaios de Desempenho e Durabilidade">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <a href="#contato" class="svc-card svc-help">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4"/><line x1="12" y1="16.8" x2="12" y2="16.9"/></svg></span>
@@ -270,19 +269,19 @@
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
             <h4>Consultoria Técnica</h4>
             <p class="svc-desc">Apoio especializado para tomada de decisões em obras, reformas, manifestações patológicas, manutenção, perícias e soluções de engenharia.</p>
-            <a href="#contato" class="svc-quote" data-service="Consultoria Técnica">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Consultoria Técnica" aria-label="Solicitar proposta de Consultoria Técnica">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16a8 8 0 0 1 16 0z"/><line x1="2" y1="16" x2="22" y2="16"/><line x1="12" y1="6" x2="12" y2="9"/></svg></span>
             <h4>Acompanhamento Técnico de Obras (ATO)</h4>
             <p class="svc-desc">Fiscalização técnica independente durante a execução da obra, verificando conformidade com projetos, normas técnicas e boas práticas construtivas.</p>
-            <a href="#contato" class="svc-quote" data-service="Acompanhamento Técnico de Obras (ATO)">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Acompanhamento Técnico de Obras (ATO)" aria-label="Solicitar proposta de Acompanhamento Técnico de Obras (ATO)">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><line x1="5.4" y1="5.4" x2="8.6" y2="8.6"/><line x1="15.4" y1="15.4" x2="18.6" y2="18.6"/><line x1="18.6" y1="5.4" x2="15.4" y2="8.6"/><line x1="8.6" y1="15.4" x2="5.4" y2="18.6"/></svg></span>
             <h4>Assistência Técnica</h4>
             <p class="svc-desc">Suporte técnico especializado para análise de manifestações patológicas, orientações técnicas e acompanhamento de soluções construtivas.</p>
-            <a href="#contato" class="svc-quote" data-service="Assistência Técnica">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Assistência Técnica" aria-label="Solicitar proposta de Assistência Técnica">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -295,19 +294,19 @@
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></svg></span>
             <h4>Projeto de Impermeabilização</h4>
             <p class="svc-desc">Desenvolvimento de soluções de impermeabilização compatíveis com cada empreendimento, visando desempenho, durabilidade e redução dos custos futuros de manutenção.</p>
-            <a href="#contato" class="svc-quote" data-service="Projeto de Impermeabilização">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Projeto de Impermeabilização" aria-label="Solicitar proposta de Projeto de Impermeabilização">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="1.5"/><line x1="3.5" y1="10" x2="20.5" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><polyline points="9,15 11,17 15,13"/></svg></span>
             <h4>Plano de Manutenção</h4>
             <p class="svc-desc">Elaboração de planos de manutenção preventiva, preditiva e corretiva para preservar o patrimônio, reduzir custos e atender às normas técnicas vigentes.</p>
-            <a href="#contato" class="svc-quote" data-service="Plano de Manutenção">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Plano de Manutenção" aria-label="Solicitar proposta de Plano de Manutenção">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg></span>
             <h4>Manual do Proprietário</h4>
             <p class="svc-desc">Desenvolvimento de manuais técnicos claros e completos, orientando o uso, operação e manutenção adequada da edificação conforme as normas brasileiras.</p>
-            <a href="#contato" class="svc-quote" data-service="Manual do Proprietário">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Manual do Proprietário" aria-label="Solicitar proposta de Manual do Proprietário">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -320,13 +319,13 @@
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l5 5v13H6z"/><polyline points="14,3 14,8 19,8"/><line x1="8.5" y1="13" x2="15.5" y2="13"/><line x1="8.5" y1="17" x2="15.5" y2="17"/></svg></span>
             <h4>Laudos Técnicos</h4>
             <p class="svc-desc">Elaboração de laudos fundamentados em normas técnicas e evidências de campo para subsidiar decisões técnicas, administrativas e judiciais.</p>
-            <a href="#contato" class="svc-quote" data-service="Laudos Técnicos">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Laudos Técnicos" aria-label="Solicitar proposta de Laudos Técnicos">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <div class="svc-card">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="5" y1="21" x2="19" y2="21"/><line x1="4" y1="7" x2="20" y2="7"/><path d="M4 7l-2.5 5.5a3 3 0 0 0 5 0z"/><path d="M20 7l2.5 5.5a3 3 0 0 1-5 0z"/></svg></span>
             <h4>Pareceres Técnicos</h4>
             <p class="svc-desc">Análises especializadas sobre problemas construtivos específicos, apresentando conclusões técnicas e recomendações baseadas em critérios de engenharia.</p>
-            <a href="#contato" class="svc-quote" data-service="Pareceres Técnicos">Solicitar proposta para este serviço <span aria-hidden="true">→</span></a>
+            <a href="#contato" class="svc-quote" data-service="Pareceres Técnicos" aria-label="Solicitar proposta de Pareceres Técnicos">Solicitar proposta <span aria-hidden="true">→</span></a>
           </div>
           <a href="#contato" class="svc-card svc-help">
             <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4"/><line x1="12" y1="16.8" x2="12" y2="16.9"/></svg></span>
@@ -348,8 +347,8 @@
   <section class="section section-alt" id="numeros">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Nossos Números</span>
-        <h2>O que já fizemos, por segmento</h2>
+        <span class="eyebrow">Números</span>
+        <h2>Trabalhos entregues por tipo de cliente</h2>
         <p>Cada tipo de cliente enfrenta riscos diferentes. Veja quanto a DURAR já entregou em cada frente, separado por segmento de atuação.</p>
       </div>
 
@@ -442,8 +441,8 @@
     <div class="container">
       <div class="atuacao-wrap">
         <div class="reveal">
-          <span class="eyebrow">Área de Atuação</span>
-          <h2>Presença técnica em todo o Brasil</h2>
+          <span class="eyebrow">Onde atendemos</span>
+          <h2>Do Nordeste a São Paulo</h2>
           <p>Da matriz em Recife às obras de norte a sul, a DURAR atende diretamente estes estados, e viaja para inspeções pontuais em qualquer lugar do país.</p>
           <div class="state-list">
             <span class="state-chip">Pernambuco</span>
@@ -992,7 +991,7 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Clientes</span>
-        <h2>Quem confia na DURAR</h2>
+        <h2>Alguns clientes atendidos</h2>
       </div>
       <div class="marquee reveal">
         <div class="marquee-track" id="marqueeTrack">
