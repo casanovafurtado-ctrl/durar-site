@@ -11,7 +11,18 @@ if (splitIntro) {
   setTimeout(() => splitIntro.classList.add('done'), 2500);
 }
 
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* Serviço escolhido na página de serviços (?servico=...) já vem marcado no formulário */
+try {
+  const pedido = new URLSearchParams(location.search).get('servico');
+  const sel = document.getElementById('servico');
+  if (pedido && sel && [...sel.options].some(o => o.value === pedido || o.text === pedido)) {
+    sel.value = pedido;
+    sel.classList.add('form-highlight');
+  }
+} catch (_) {}
 
 /* Header shrink/scroll style */
 const header = document.getElementById('siteHeader');
@@ -126,7 +137,7 @@ cookieAccept && cookieAccept.addEventListener('click', () => setCookieConsent('a
 cookieReject && cookieReject.addEventListener('click', () => setCookieConsent('rejected'));
 const form = document.getElementById('contactForm');
 const status = document.getElementById('formStatus');
-form.addEventListener('submit', async (e) => {
+if (form) form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = form.querySelector('button[type="submit"]');
   const originalText = btn.textContent;
