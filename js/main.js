@@ -165,11 +165,36 @@ if (form) form.addEventListener('submit', async (e) => {
   }
 });
 
-/* Resumo de serviços: abre um serviço por vez dentro de cada cartão */
-document.querySelectorAll('.svc-sum').forEach(card => {
-  card.querySelectorAll('.svc-item').forEach(item => {
-    item.addEventListener('toggle', () => {
-      if (item.open) card.querySelectorAll('.svc-item[open]').forEach(o => { if (o !== item) o.open = false; });
-    });
+/* Serviços na página inicial: seletor por frente (abas acessíveis) */
+const svcTabs = [...document.querySelectorAll('.svc-tab')];
+function selectSvcTab(tab, focus) {
+  svcTabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
   });
+  if (focus) tab.focus();
+  tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+}
+svcTabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectSvcTab(tab));
+  tab.addEventListener('keydown', e => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    selectSvcTab(svcTabs[(i + d + svcTabs.length) % svcTabs.length], true);
+  });
+});
+
+/* Celular: descrição do serviço resumida, abre com um toque */
+document.querySelectorAll('.svc-tile').forEach(tile => {
+  const btn = tile.querySelector('.svc-tile-more');
+  const toggle = () => {
+    const open = tile.classList.toggle('open');
+    if (btn) { btn.textContent = open ? 'Mostrar menos' : 'Ler descrição completa'; btn.setAttribute('aria-expanded', open); }
+  };
+  if (btn) btn.addEventListener('click', toggle);
+  const p = tile.querySelector('p');
+  if (p) p.addEventListener('click', () => { if (window.matchMedia('(max-width:640px)').matches) toggle(); });
 });
