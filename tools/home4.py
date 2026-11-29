@@ -27,7 +27,7 @@ home=head('DURAR Consultoria e Engenharia | Inspeção predial, laudos e patolog
   <div class="wrap"><ul class="creds"><li><b>600+</b> empreendimentos atendidos</li><li><b>7</b> estados com atendimento direto</li><li><b>ALCONPAT</b> diretores nas regionais PE, AL e Nordeste</li><li><b>IBRACON</b> membro do Instituto Brasileiro do Concreto</li><li><b>ART</b> em todo laudo emitido</li></ul></div>
 </section>
 
-<section class="clients" aria-labelledby="ct"><div class="wrap clients-in"><h2 id="ct">Empresas, órgãos públicos e condomínios que já contrataram a DURAR</h2><div class="logos">{logos(12)}</div></div></section>
+<section class="clients" aria-labelledby="ct"><div class="wrap clients-in"><div><h2 id="ct">Empresas, órgãos públicos e condomínios que já contrataram a DURAR</h2><a class="clients-all" href="{U('a-durar.html')}#clientes">Ver todos os clientes</a></div><div class="marquee"><div class="mq-track"><div class="mq-set">'''+''.join(f'<img src="/assets/clientes/{f}.png" alt="{e(a)}" class="{c}">' for f,a,c in clients_all)+f'''</div><div class="mq-set" aria-hidden="true">{''.join(f'<img src="/assets/clientes/{f}.png" alt="" class="{c}" loading="lazy">' for f,a,c in clients_all)}</div></div></div></div></section>
 
 <section class="sec"><div class="wrap sitter">
   <div>
@@ -42,8 +42,6 @@ home=head('DURAR Consultoria e Engenharia | Inspeção predial, laudos e patolog
 <section class="sec sec-alt"><div class="wrap">{sec_head('Situações que fazem nossos clientes nos chamar','De um condomínio a uma planta industrial, a necessidade quase sempre começa com um destes fatos. Clique para ver o serviço indicado.')}<div class="sits">{mixh}</div><p class="others">Veja as situações completas para <a href="{audiences['condominios']['url']}">condomínios</a>, <a href="{audiences['construtoras']['url']}">construtoras</a> e <a href="{audiences['empresas']['url']}">empresas e indústrias</a>.</p></div></section>
 
 <section class="sec"><div class="wrap">{sec_head('Como trabalhamos','Do primeiro contato ao laudo, você sabe o que vai receber, em que prazo e quem é o responsável técnico.')}{steps_html()}<a class="btn btn-line-dark mt2" href="{U('como-trabalhamos.html')}">Ver o método completo</a></div></section>
-
-<section class="sec sec-alt"><div class="wrap deliver"><div><h2>Um laudo que ajuda a decidir</h2><p class="lead2">O documento é pensado para quem decide, seja síndico, conselho, gestor ou diretoria, entender o que fazer primeiro, e não só para cumprir uma exigência.</p>{deliver_list(deliver['inspecoes'])}</div>{report()}</div></section>
 
 <section class="sec facts"><div class="wrap"><div class="sec-head"><h2>Do Nordeste a São Paulo</h2><p>Matriz em Recife, diretores em Pernambuco e no Rio Grande do Norte, atendimento direto em sete estados e inspeções pontuais em qualquer lugar do país.</p></div>
   <div class="facts-grid"><div class="map">{mapa}</div><div><div class="big"><div><strong>600+</strong><span>empreendimentos atendidos</span></div><div><strong>200+</strong><span>inspeções prediais em condomínios</span></div><div><strong>40</strong><span>laudos técnicos para comércio e indústria</span></div></div>
