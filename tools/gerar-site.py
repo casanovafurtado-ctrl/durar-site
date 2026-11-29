@@ -96,9 +96,15 @@ def mega():
         <div class="mpanel mp-sol" id="mm-sol"><div class="mp-in"><div class="mp-lead"><h3>Para quem trabalhamos</h3><p>Cada perfil enfrenta riscos diferentes. Escolha o seu e veja as situações mais comuns.</p><a class="btn btn-solid" href="{contato()}">Falar com um diretor</a></div><div class="mp-links">{sol}</div></div></div></div>
       <div class="mitem"><button class="mtrig" aria-expanded="false" aria-controls="mm-svc">Serviços{chev}</button>
         <div class="mpanel mp-svc" id="mm-svc"><div class="mp-in"><div class="mcols">{cols}</div><a class="mp-all" href="{U('servicos/')}">Ver todos os serviços</a></div></div></div>
+      <div class="mitem"><a class="mtop" href="{U('autodiagnostico.html')}">Autodiagnóstico</a></div>
       <div class="mitem"><a class="mtop" href="{U('como-trabalhamos.html')}">Como trabalhamos</a></div>
       <div class="mitem"><a class="mtop" href="{U('a-durar.html')}">A DURAR</a></div>
-      <div class="mitem"><a class="mtop" href="{U('duvidas.html')}">Dúvidas</a></div>
+      <div class="mitem"><button class="mtrig" aria-expanded="false" aria-controls="mm-cont">Conteúdo{chev}</button>
+        <div class="mpanel mp-cont" id="mm-cont"><div class="mp-in"><div class="mp-links">
+          <a class="mlink" href="{U('antes-de-contratar.html')}"><b>Antes de contratar uma obra</b><span>Sete perguntas que evitam pagar duas vezes pelo mesmo problema</span></a>
+          <a class="mlink" href="{U('autodiagnostico.html')}"><b>Autodiagnóstico</b><span>Descubra em um minuto qual serviço o seu caso pede</span></a>
+          <a class="mlink" href="{U('duvidas.html')}"><b>Dúvidas frequentes</b><span>Inspeção predial, laudos, pareceres, prazos e garantia</span></a>
+        </div></div></div></div>
       <div class="mitem m-only"><a class="mtop" href="{contato()}">Solicitar proposta</a></div>
     </nav>'''
 
@@ -120,6 +126,7 @@ def head(title,desc,canon):
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/v3.css">
+<link rel="stylesheet" href="/css/v4.css">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -155,16 +162,32 @@ def foot():
   <div class="wrap">
     <div class="foot-grid">
       <div><img src="/assets/logo-white.png" alt="DURAR Consultoria e Engenharia"><p>Engenharia consultiva em patologia das construções e durabilidade estrutural.</p><p>Rua Ribeiro de Brito, 554, sala 503<br>Boa Viagem, Recife/PE</p><p>CNPJ 59.878.947/0001-42<br>CREA 782602</p></div>
-      <div><h4>Soluções</h4>{au}<h4 class="mt">Empresa</h4><a href="{U('a-durar.html')}">A DURAR</a><a href="{U('como-trabalhamos.html')}">Como trabalhamos</a><a href="{U('duvidas.html')}">Dúvidas</a></div>
+      <div><h4>Soluções</h4>{au}<h4 class="mt">Empresa</h4><a href="{U('a-durar.html')}">A DURAR</a><a href="{U('como-trabalhamos.html')}">Como trabalhamos</a><a href="{U('duvidas.html')}">Dúvidas</a><a href="{U('antes-de-contratar.html')}">Antes de contratar</a><a href="{U('autodiagnostico.html')}">Autodiagnóstico</a></div>
       <div><h4>Serviços</h4>{sv}<a href="{U('servicos/')}">Todos os serviços</a></div>
       <div><h4>Contato</h4><a href="mailto:contato@durarengenharia.com.br">contato@durarengenharia.com.br</a><a href="https://wa.me/5581999169637" target="_blank" rel="noopener">(81) 99916-9637</a><a href="https://wa.me/5584988263450" target="_blank" rel="noopener">(84) 98826-3450</a><h4 class="mt">Equipe</h4><a href="/area-interna/">Área interna</a><a href="https://webmail-seguro.com.br/durarengenharia" target="_blank" rel="noopener">Webmail</a></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="year"></span> DURAR Consultoria e Engenharia</span><a href="/privacidade.html">Política de Privacidade</a></div>
+    <div class="foot-bottom"><span>© <span id="year"></span> DURAR Consultoria e Engenharia</span><span class="foot-legal"><a href="{U('privacidade.html')}">Política de Privacidade</a><a href="{U('cookies.html')}">Política de Cookies</a><button type="button" class="linklike" data-cookie-prefs>Preferências de cookies</button></span></div>
   </div>
 </footer>
 <a class="wa-float" href="https://wa.me/5581999169637" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="{wapath}"/></svg></a>
-<div class="cookie-banner" id="cookieBanner"><div class="cookie-banner-inner"><p>Usamos cookies para analisar o tráfego do site. Veja a <a href="/privacidade.html">Política de Privacidade</a>.</p><div class="cookie-actions"><button class="btn btn-line-dark" id="cookieReject">Recusar</button><button class="btn btn-solid" id="cookieAccept">Aceitar</button></div></div></div>
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies">
+  <div class="cookie-banner-inner">
+    <p>Usamos cookies necessários para o site funcionar e, só com a sua permissão, cookies de estatística para entender como o site é usado. Saiba mais na <a href="{U('cookies.html')}">Política de Cookies</a>.</p>
+    <div class="cookie-actions"><button class="btn btn-line-dark" data-cookie="reject">Recusar não necessários</button><button class="btn btn-line-dark" data-cookie-prefs>Configurar</button><button class="btn btn-line-dark" data-cookie="accept">Aceitar todos</button></div>
+  </div>
+</div>
+<dialog class="cookie-dlg" id="cookieDlg" aria-labelledby="cookieDlgT">
+  <form method="dialog" class="cookie-form">
+    <h2 id="cookieDlgT">Preferências de cookies</h2>
+    <p>Escolha por categoria. Você pode mudar isto quando quiser pelo link "Preferências de cookies" no rodapé.</p>
+    <div class="ck-cat"><div><b>Necessários</b><span>Guardam a sua escolha sobre cookies e mantêm o site funcionando. Não podem ser desligados.</span></div><span class="ck-always">Sempre ativos</span></div>
+    <label class="ck-cat"><div><b>Estatística</b><span>Google Analytics, para contar visitas e entender quais páginas ajudam mais. Os dados são agregados e não usamos para publicidade.</span></div><input type="checkbox" id="ckStats" role="switch"></label>
+    <p class="ck-browser">Você também pode bloquear ou apagar cookies nas configurações do seu navegador.</p>
+    <div class="cookie-actions"><button class="btn btn-line-dark" data-cookie="reject" value="reject">Recusar não necessários</button><button class="btn btn-line-dark" data-cookie="save" value="save">Salvar preferências</button><button class="btn btn-line-dark" data-cookie="accept" value="accept">Aceitar todos</button></div>
+  </form>
+</dialog>
 <script src="/js/v3.js"></script>
+<script src="/js/v4.js"></script>
 </body>
 </html>
 '''
@@ -222,31 +245,7 @@ def write(path,content):
     open(full,'w').write(content)
 
 # ---------------- Início ----------------
-aud_cards=''.join(f'''<a class="door" href="{a['url']}"><span class="door-k">{e(a['short'])}</span><h3>{e(a['nav'])}</h3><p>{e(a['situ'][0][0])}. {e(a['situ'][2][0])}.</p><span class="door-go">Ver situações e serviços</span></a>''' for a in audiences.values())
-home=head('DURAR Consultoria e Engenharia | Inspeção predial, laudos e patologia das construções','Inspeção predial, laudos técnicos, ensaios e consultoria em patologia das construções para condomínios, construtoras e empresas. Recife-PE, com atendimento em sete estados.','/')+f'''
-<section class="hero" id="topo">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Antes de investir na obra, saiba o que a estrutura realmente precisa.</h1>
-      <p class="hero-lead">Fachada soltando no condomínio, corrosão na estrutura da indústria, infiltração que volta, garantia vencendo. Cada decisão errada sobre uma edificação custa caro e coloca pessoas em risco. A DURAR faz o diagnóstico, assina o laudo e mostra o que fazer primeiro.</p>
-      <div class="hero-ctas"><a class="btn btn-light" href="{contato()}">Solicitar proposta</a><a class="btn btn-line" href="https://wa.me/5581999169637?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20DURAR." target="_blank" rel="noopener">{waicon}Conversar no WhatsApp</a></div>
-      <div class="hero-proof"><div><strong>600+</strong><span>empreendimentos atendidos</span></div><div><strong>7</strong><span>estados com atendimento direto</span></div><div><strong>13+ anos</strong><span>de experiência técnica dos diretores</span></div></div>
-    </div>
-    <figure class="hero-fig">
-      <div class="sheet"><div class="sheet-frame">{fachada}</div><div class="stamp"><div><b>Fachada principal</b>Mapeamento de anomalias</div><div><b>Ilustrativo</b>Folha 01</div></div></div>
-      <ol class="legend"><li style="--i:0"><i>1</i>Fissura em viga de borda</li><li style="--i:1"><i>2</i>Desplacamento de revestimento</li><li style="--i:2"><i>3</i>Corrosão de armadura na sacada</li><li style="--i:3"><i>4</i>Infiltração na cobertura</li></ol>
-    </figure>
-  </div>
-</section>
-<section class="clients" aria-labelledby="ct"><div class="wrap clients-in"><h2 id="ct">Empresas, órgãos públicos e condomínios que já contrataram a DURAR</h2><div class="logos">{logos(12)}</div></div></section>
-<section class="sec"><div class="wrap">{sec_head('Por onde você quer começar?','Atendemos edificações residenciais, comerciais e industriais, além de pontes, portos e demais estruturas de concreto. Escolha o seu perfil para ver as situações mais comuns e o serviço indicado.')}<div class="doors">{aud_cards}</div></div></section>
-<section class="sec sec-alt"><div class="wrap deliver"><div><h2>Um laudo que ajuda a decidir</h2><p class="lead2">O documento é pensado para quem decide, seja síndico, conselho, gestor ou diretoria, entender o que fazer primeiro, e não só para cumprir uma exigência.</p>{deliver_list(deliver['inspecoes'])}<a class="btn btn-line-dark mt2" href="{U('como-trabalhamos.html')}">Ver como trabalhamos</a></div>{report()}</div></section>
-<section class="sec facts"><div class="wrap"><div class="sec-head"><h2>Do Nordeste a São Paulo</h2><p>Matriz em Recife, diretores em Pernambuco e no Rio Grande do Norte, atendimento direto em sete estados e inspeções pontuais em qualquer lugar do país.</p></div>
-  <div class="facts-grid"><div class="map">{mapa}</div><div><div class="big"><div><strong>600+</strong><span>empreendimentos atendidos</span></div><div><strong>200+</strong><span>inspeções prediais em condomínios</span></div><div><strong>200+</strong><span>laudos técnicos para condomínios</span></div></div>
-  <div class="facts-links">'''+''.join(f'<a href="{a["url"]}"><b>{e(a["nav"])}</b><span>{a["nums"][0][1]} {e(a["nums"][0][0].lower())}</span></a>' for a in audiences.values())+f'''</div><a class="btn btn-line mt2" href="{U('a-durar.html')}">Conhecer a DURAR</a></div></div></div></section>
-<section class="sec"><div class="wrap">{sec_head('Quem assina o seu laudo','Na DURAR, quem conversa com você é quem vai a campo e assina o trabalho. Os dois diretores atuam na diretoria da ALCONPAT, a associação de patologia das construções.')}{people()}</div></section>
-'''+foot()
-write('index.html',home)
+exec(open(S+'/gen/home4.py').read())
 
 # ---------------- Páginas por público ----------------
 for k,a in audiences.items():
@@ -288,6 +287,7 @@ body=head('Como trabalhamos | DURAR Consultoria e Engenharia','Da conversa inici
 <section class="sec"><div class="wrap">{sec_head('Quatro etapas','O mesmo método para uma inspeção predial, um ensaio ou um parecer.')}{steps_html(True)}</div></section>
 <section class="sec sec-alt"><div class="wrap deliver"><div><h2>Um laudo que ajuda a decidir</h2><p class="lead2">Escrito para quem decide entender o que fazer primeiro, e não só para cumprir uma exigência.</p>{deliver_list(deliver['inspecoes'])}</div>{report()}</div></section>
 <section class="sec"><div class="wrap split2"><div><h2>Normas de referência</h2><p class="lead2">O trabalho segue as normas técnicas brasileiras aplicáveis a cada serviço. As principais são estas.</p></div><dl class="numlist light">'''+''.join(f'<div><dt>{e(b)}</dt><dd>{e(a)}</dd></div>' for a,b in normas)+'''</dl></div></section>
+<section class="sec sec-alt"><div class="wrap split2"><div><h2>O que define o valor da proposta</h2><p class="lead2">Cada caso é orçado depois da conversa inicial, porque o esforço técnico muda muito de uma edificação para outra.</p></div><dl class="numlist light"><div><dt>Tamanho e tipo</dt><dd>Área, número de pavimentos e uso da edificação</dd></div><div><dt>Sistemas avaliados</dt><dd>Estrutura, fachada, impermeabilização, instalações</dd></div><div><dt>Ensaios e equipamentos</dt><dd>Ensaios em campo ou laboratório, drone para a fachada</dd></div><div><dt>Prazo</dt><dd>Data da reunião, assembleia ou entrega</dd></div><div><dt>Local</dt><dd>Deslocamento até a obra</dd></div></dl></div></section>
 '''+foot()
 write('como-trabalhamos.html',body)
 
@@ -313,6 +313,7 @@ body=head('Solicitar proposta | DURAR Consultoria e Engenharia','Conte o que est
   <div><h2 class="h2s">Fale direto com um diretor</h2>
     <div class="direct"><a href="https://wa.me/5581999169637?text=Ol%C3%A1%2C%20Felipe.%20Vim%20pelo%20site%20da%20DURAR." target="_blank" rel="noopener"><img src="/assets/felipe.jpg" alt=""><span><b>Felipe Casa Nova</b><span>WhatsApp (81) 99916-9637</span></span></a><a href="https://wa.me/5584988263450?text=Ol%C3%A1%2C%20Diego.%20Vim%20pelo%20site%20da%20DURAR." target="_blank" rel="noopener"><img src="/assets/diego.jpg" alt=""><span><b>Diego Carvalho</b><span>WhatsApp (84) 98826-3450</span></span></a></div>
     <p class="addr">Rua Ribeiro de Brito, 554, sala 503, Boa Viagem, Recife/PE<br>contato@durarengenharia.com.br</p>
+    <div class="expect"><h3>O que define o valor da proposta</h3><p>Tamanho e tipo da edificação, sistemas que serão avaliados, necessidade de ensaios ou de drone para acessar a fachada, prazo de entrega e deslocamento. Por isso a proposta é feita para o seu caso, depois da conversa inicial.</p></div>
     <div class="expect"><h3>O que acontece depois</h3><ol><li>Um dos diretores lê o seu pedido e entra em contato.</li><li>Se precisar, pedimos fotos, plantas ou laudos anteriores.</li><li>Você recebe a proposta com escopo, prazo e entregáveis.</li></ol></div>
   </div>
   <form id="contactForm" class="qform" action="https://formsubmit.co/contato@durarengenharia.com.br" method="POST">
@@ -334,4 +335,5 @@ body=head('Solicitar proposta | DURAR Consultoria e Engenharia','Conte o que est
 </div></section>
 '''+foot().replace('<section class="cta-band">','<section class="cta-band" hidden>')
 write('contato.html',body)
+exec(open(S+'/gen/pages4.py').read())
 print('ok', OUT)

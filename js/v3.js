@@ -21,12 +21,12 @@ function closeAll(except){ triggers.forEach(t=>{ if(t!==except){ t.setAttribute(
 triggers.forEach(t=>{
   const panel=document.getElementById(t.getAttribute('aria-controls'));
   t.addEventListener('click',()=>{ if(Date.now()-(t._hoverAt||0)<500) return; const open=t.getAttribute('aria-expanded')!=='true'; closeAll(t); t.setAttribute('aria-expanded',open); panel.classList.toggle('open',open); });
-  const item=t.parentElement, desk=()=>window.matchMedia('(min-width:1041px) and (hover:hover)').matches;
+  const item=t.parentElement, desk=()=>window.matchMedia('(min-width:1280px) and (hover:hover)').matches;
   let timer;
   item.addEventListener('mouseenter',()=>{ if(!desk())return; clearTimeout(timer); if(t.getAttribute('aria-expanded')!=='true') t._hoverAt=Date.now(); closeAll(t); t.setAttribute('aria-expanded','true'); panel.classList.add('open'); });
   item.addEventListener('mouseleave',()=>{ if(!desk())return; timer=setTimeout(()=>{ t.setAttribute('aria-expanded','false'); panel.classList.remove('open'); },180); });
 });
-document.addEventListener('click',e=>{ if(!e.target.closest('.mitem')&&window.matchMedia('(min-width:1041px)').matches) closeAll(); });
+document.addEventListener('click',e=>{ if(!e.target.closest('.mitem')&&window.matchMedia('(min-width:1280px)').matches) closeAll(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeAll(); });
 
 /* Acesso da equipe: fecha ao clicar fora ou com Esc */
@@ -80,35 +80,6 @@ try {
   const perfilPedido = new URLSearchParams(location.search).get('perfil');
   if (pedido || perfilPedido) markService(pedido || '', perfilPedido);
 } catch (_) {}
-
-/* Cookies e Google Analytics (mesma chave do site atual) */
-const cookieBanner = document.getElementById('cookieBanner');
-const COOKIE_KEY = 'durar_cookie_consent';
-const GA_ID = 'G-YR15WBT79Z';
-function loadGoogleAnalytics() {
-  if (window.__gaLoaded) return;
-  window.__gaLoaded = true;
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-  document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  window.gtag('config', GA_ID);
-}
-try {
-  const consent = localStorage.getItem(COOKIE_KEY);
-  if (!consent) setTimeout(() => cookieBanner && cookieBanner.classList.add('show'), 900);
-  else if (consent === 'accepted') loadGoogleAnalytics();
-} catch (_) {}
-function setConsent(v) {
-  try { localStorage.setItem(COOKIE_KEY, v); } catch (_) {}
-  if (cookieBanner) cookieBanner.classList.remove('show');
-  if (v === 'accepted') loadGoogleAnalytics();
-}
-document.getElementById('cookieAccept')?.addEventListener('click', () => setConsent('accepted'));
-document.getElementById('cookieReject')?.addEventListener('click', () => setConsent('rejected'));
 
 /* Formulário de proposta */
 const form = document.getElementById('contactForm');
