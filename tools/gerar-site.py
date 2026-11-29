@@ -211,6 +211,26 @@ def steps_html(detail=False):
         ('Laudo e orientação','Diagnóstico, prioridades e recomendações, explicados para quem vai decidir.','O laudo é entregue com ART, e tiramos as dúvidas de quem vai aprovar a próxima etapa.')]
     return '<ol class="steps">'+''.join(f'<li class="step"><span class="step-n">{i+1}</span><h3>{t}</h3><p>{d}</p>'+(f'<p class="step-more">{m}</p>' if detail else '')+'</li>' for i,(t,d,m) in enumerate(st))+'</ol>'
 
+def phases_html():
+    ph=[('Conversa inicial','Entendemos a decisão que você precisa tomar, o prazo e quem vai avaliar o trabalho.',
+         [('Como acontece','Por telefone, vídeo ou mensagem, com um dos diretores. Quando o caso pede, uma visita rápida ao local antes da proposta.'),
+          ('O que ajuda enviar','Fotos dos pontos que preocupam, plantas, laudos anteriores e o histórico de reparos já feitos.'),
+          ('O que você leva','Uma orientação sobre o serviço adequado ao caso, sem compromisso de contratação.')]),
+        ('Proposta com escopo claro','O que será inspecionado, quais ensaios entram, o prazo e os documentos que você vai receber.',
+         [('O que a proposta traz','Sistemas avaliados, ensaios previstos, prazo de entrega, documentos finais, valor e condições.'),
+          ('Pronta para aprovar','Escrita para ser apresentada ao conselho, à diretoria ou à assembleia, sem precisar de tradução técnica.'),
+          ('Sem surpresa','O que não estiver no escopo fica dito na proposta, para ninguém descobrir depois.')]),
+        ('Inspeção em campo','Vistoria com registro fotográfico e ensaios quando o diagnóstico precisa de confirmação.',
+         [('Quem vai','Os próprios diretores conduzem a vistoria. Você só precisa garantir o acesso às áreas combinadas.'),
+          ('Como investigamos','Inspeção visual detalhada, registro de cada ponto e, quando o caso pede, ensaios em campo ou em laboratório e drone para a fachada.'),
+          ('Se houver risco','Ao encontrar um risco imediato, você é avisado na hora, com a orientação do que fazer, sem esperar o laudo.')]),
+        ('Laudo e orientação','Diagnóstico, prioridades e recomendações, explicados para quem vai decidir.',
+         deliver['inspecoes']+[('Apresentação dos resultados','Explicamos o laudo para quem vai aprovar a próxima etapa e tiramos as dúvidas.')])]
+    out='<div class="phases">'
+    for i,(t,d,items) in enumerate(ph):
+        out+=f'<details class="phase"{" open" if i==0 else ""}><summary><span class="ph-n">{i+1}</span><span class="ph-t"><b>{t}</b><span>{d}</span></span><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><dl class="ph-body">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in items)+'</dl></details>'
+    return out+'</div>'
+
 def report():
     return '''<figure class="report-fig"><div class="report" aria-hidden="true">
         <div class="report-top"><img src="/assets/logo.png" alt=""><span>Laudo de inspeção predial</span></div>
@@ -284,9 +304,8 @@ for c,key,l in cats:
 # ---------------- Como trabalhamos ----------------
 normas=[('ABNT NBR 16747','Inspeção predial'),('ABNT NBR 5674','Manutenção de edificações'),('ABNT NBR 14037','Manual de uso, operação e manutenção'),('ABNT NBR 15575','Desempenho de edificações habitacionais'),('ABNT NBR 6118','Projeto de estruturas de concreto')]
 body=head('Como trabalhamos | DURAR Consultoria e Engenharia','Da conversa inicial ao laudo com ART: como a DURAR conduz inspeções, ensaios e consultorias.',BASE+'como-trabalhamos.html')+page_hero([('Como trabalhamos',None)],'Do primeiro contato ao laudo, sem surpresa','Você sabe o que vai receber, em que prazo e quem é o responsável técnico antes de contratar. E quem conversa com você é quem vai a campo.')+f'''
-<section class="sec"><div class="wrap">{sec_head('Quatro etapas','O mesmo método para uma inspeção predial, um ensaio ou um parecer.')}{steps_html(True)}</div></section>
-<section class="sec sec-alt"><div class="wrap deliver"><div><h2>Um laudo que ajuda a decidir</h2><p class="lead2">Escrito para quem decide entender o que fazer primeiro, e não só para cumprir uma exigência.</p>{deliver_list(deliver['inspecoes'])}</div>{report()}</div></section>
-<section class="sec"><div class="wrap split2"><div><h2>Normas de referência</h2><p class="lead2">O trabalho segue as normas técnicas brasileiras aplicáveis a cada serviço. As principais são estas.</p></div><dl class="numlist light">'''+''.join(f'<div><dt>{e(b)}</dt><dd>{e(a)}</dd></div>' for a,b in normas)+'''</dl></div></section>
+<section class="sec"><div class="wrap">{sec_head('Quatro etapas','O mesmo método para uma inspeção predial, um ensaio ou um parecer. Clique em cada etapa para ver os detalhes.')}{phases_html()}</div></section>
+<section class="sec"><div class="wrap split2"><div><h2>Normas de referência</h2><p class="lead2">O trabalho segue as normas técnicas brasileiras aplicáveis a cada serviço. As principais são estas.</p></div><dl class="numlist light norms">'''+''.join(f'<div><dt>{e(b)}</dt><dd>{e(a)}</dd></div>' for a,b in normas)+'''</dl></div></section>
 <section class="sec sec-alt"><div class="wrap split2"><div><h2>O que define o valor da proposta</h2><p class="lead2">Cada caso é orçado depois da conversa inicial, porque o esforço técnico muda muito de uma edificação para outra.</p></div><dl class="numlist light"><div><dt>Tamanho e tipo</dt><dd>Área, número de pavimentos e uso da edificação</dd></div><div><dt>Sistemas avaliados</dt><dd>Estrutura, fachada, impermeabilização, instalações</dd></div><div><dt>Ensaios e equipamentos</dt><dd>Ensaios em campo ou laboratório, drone para a fachada</dd></div><div><dt>Prazo</dt><dd>Data da reunião, assembleia ou entrega</dd></div><div><dt>Local</dt><dd>Deslocamento até a obra</dd></div></dl></div></section>
 '''+foot()
 write('como-trabalhamos.html',body)
