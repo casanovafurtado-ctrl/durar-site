@@ -40,9 +40,9 @@ deliver={
  'documentacao':[('Documento fundamentado','Conclusões apoiadas em vistoria, ensaios e normas técnicas.'),('Linguagem clara','Escrito para ser entendido por quem decide, inclusive advogados e conselhos.'),('Registro fotográfico','Evidências organizadas e referenciadas.'),('ART do responsável técnico','Responsabilidade registrada no conselho profissional.')],
 }
 when={
- 'Inspeção Predial':['O prédio nunca passou por uma inspeção predial completa, ou a última foi há anos.','O condomínio vai definir o orçamento de manutenção e não sabe por onde começar.','O município exige inspeção periódica e o prazo está chegando.','Um novo síndico assumiu e quer saber o estado real do patrimônio.'],
- 'Inspeções Especializadas':['A fachada tem fissuras, manchas ou revestimento soltando.','Infiltração em cobertura, piscina ou reservatório que não se resolve.','Há dúvida sobre um sistema específico, como estrutura, impermeabilização ou SPDA.'],
- 'Inspeção em Garantia':['Os prazos de garantia da construtora estão perto do fim.','Falhas começaram a aparecer nos primeiros anos do prédio.','O condomínio precisa documentar o pedido de reparo à construtora.'],
+ 'Inspeção Predial':['O prédio nunca passou por uma inspeção predial completa, ou a última foi há anos.','O condomínio ou a empresa vai definir o orçamento de manutenção e não sabe por onde começar.','O município exige inspeção periódica e o prazo está chegando.','Um novo síndico ou gestor assumiu e quer saber o estado real do patrimônio.'],
+ 'Inspeções Especializadas':['A fachada tem fissuras, manchas ou revestimento soltando.','Infiltração em cobertura, piscina ou reservatório que não se resolve.','Há dúvida sobre um sistema específico, como estrutura, impermeabilização ou SPDA.','Estruturas de concreto em galpões, plantas industriais ou obras de infraestrutura mostram sinais de deterioração.'],
+ 'Inspeção em Garantia':['Os prazos de garantia da construtora estão perto do fim.','Falhas começaram a aparecer nos primeiros anos da edificação.','O condomínio ou o proprietário precisa documentar o pedido de reparo à construtora.'],
  'Recebimento de Obras':['O condomínio vai receber as áreas comuns do empreendimento.','A construtora quer corrigir pendências antes de entregar.','O comprador quer conferir a unidade antes de assinar o recebimento.'],
  'Vistoria Cautelar':['Uma obra, demolição ou escavação vai começar ao lado de imóveis vizinhos.','Uma reforma grande vai acontecer dentro de um condomínio.','É preciso registrar o estado prévio para evitar disputa depois.'],
  'Inspeção de Obras Paralisadas':['A obra está parada há meses ou anos.','Alguém vai comprar ou retomar um empreendimento interrompido.','É preciso saber o que pode ser aproveitado e o que precisa ser refeito.'],
@@ -57,6 +57,8 @@ when={
  'Laudos Técnicos':['É preciso um documento técnico para seguro, financiamento ou processo.','A assembleia precisa de base técnica para aprovar uma obra.','É preciso comprovar a causa de um dano.'],
  'Pareceres Técnicos':['É preciso analisar um laudo ou uma proposta de terceiros.','Um advogado precisa de resposta técnica a questões específicas.','Uma segunda opinião técnica pode mudar a decisão.'],
 }
+ALL=['condominios','construtoras','empresas']
+indicated={'Inspeção Predial':ALL,'Inspeções Especializadas':ALL,'Inspeção em Garantia':['condominios','empresas'],'Recebimento de Obras':['condominios','construtoras'],'Vistoria Cautelar':ALL,'Inspeção de Obras Paralisadas':['construtoras','empresas'],'Ensaios Técnicos':ALL,'Ensaios de Desempenho e Durabilidade':ALL,'Consultoria Técnica':ALL,'Acompanhamento Técnico de Obras (ATO)':ALL,'Assistência Técnica':['construtoras'],'Projeto de Impermeabilização':ALL,'Plano de Manutenção':['condominios','empresas'],'Manual do Proprietário':['construtoras'],'Laudos Técnicos':ALL,'Pareceres Técnicos':ALL}
 audiences={
  'condominios':dict(nav='Condomínios',seg='Condomínio',short='Síndicos, conselhos e administradoras',
    title='Condomínios',h1='O síndico decide. A DURAR mostra o que o prédio precisa.',
@@ -225,8 +227,8 @@ home=head('DURAR Consultoria e Engenharia | Inspeção predial, laudos e patolog
 <section class="hero" id="topo">
   <div class="wrap hero-grid">
     <div>
-      <h1>Antes de aprovar a obra, saiba o que o prédio realmente precisa.</h1>
-      <p class="hero-lead">Fachada soltando, infiltração que volta, garantia vencendo. Cada decisão errada sobre uma edificação custa caro e coloca pessoas em risco. A DURAR faz o diagnóstico, assina o laudo e mostra o que fazer primeiro.</p>
+      <h1>Antes de investir na obra, saiba o que a estrutura realmente precisa.</h1>
+      <p class="hero-lead">Fachada soltando no condomínio, corrosão na estrutura da indústria, infiltração que volta, garantia vencendo. Cada decisão errada sobre uma edificação custa caro e coloca pessoas em risco. A DURAR faz o diagnóstico, assina o laudo e mostra o que fazer primeiro.</p>
       <div class="hero-ctas"><a class="btn btn-light" href="{contato()}">Solicitar proposta</a><a class="btn btn-line" href="https://wa.me/5581999169637?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20DURAR." target="_blank" rel="noopener">{waicon}Conversar no WhatsApp</a></div>
       <div class="hero-proof"><div><strong>600+</strong><span>empreendimentos atendidos</span></div><div><strong>7</strong><span>estados com atendimento direto</span></div><div><strong>13+ anos</strong><span>de experiência técnica dos diretores</span></div></div>
     </div>
@@ -237,8 +239,8 @@ home=head('DURAR Consultoria e Engenharia | Inspeção predial, laudos e patolog
   </div>
 </section>
 <section class="clients" aria-labelledby="ct"><div class="wrap clients-in"><h2 id="ct">Empresas, órgãos públicos e condomínios que já contrataram a DURAR</h2><div class="logos">{logos(12)}</div></div></section>
-<section class="sec"><div class="wrap">{sec_head('Por onde você quer começar?','Condomínios, construtoras e empresas enfrentam riscos diferentes. Escolha o seu perfil para ver as situações mais comuns e o serviço indicado para cada uma.')}<div class="doors">{aud_cards}</div></div></section>
-<section class="sec sec-alt"><div class="wrap deliver"><div><h2>Um laudo que ajuda a decidir</h2><p class="lead2">O documento é pensado para o síndico, o conselho e a diretoria entenderem o que fazer primeiro, e não só para cumprir uma exigência.</p>{deliver_list(deliver['inspecoes'])}<a class="btn btn-line-dark mt2" href="{U('como-trabalhamos.html')}">Ver como trabalhamos</a></div>{report()}</div></section>
+<section class="sec"><div class="wrap">{sec_head('Por onde você quer começar?','Atendemos edificações residenciais, comerciais e industriais, além de pontes, portos e demais estruturas de concreto. Escolha o seu perfil para ver as situações mais comuns e o serviço indicado.')}<div class="doors">{aud_cards}</div></div></section>
+<section class="sec sec-alt"><div class="wrap deliver"><div><h2>Um laudo que ajuda a decidir</h2><p class="lead2">O documento é pensado para quem decide, seja síndico, conselho, gestor ou diretoria, entender o que fazer primeiro, e não só para cumprir uma exigência.</p>{deliver_list(deliver['inspecoes'])}<a class="btn btn-line-dark mt2" href="{U('como-trabalhamos.html')}">Ver como trabalhamos</a></div>{report()}</div></section>
 <section class="sec facts"><div class="wrap"><div class="sec-head"><h2>Do Nordeste a São Paulo</h2><p>Matriz em Recife, diretores em Pernambuco e no Rio Grande do Norte, atendimento direto em sete estados e inspeções pontuais em qualquer lugar do país.</p></div>
   <div class="facts-grid"><div class="map">{mapa}</div><div><div class="big"><div><strong>600+</strong><span>empreendimentos atendidos</span></div><div><strong>200+</strong><span>inspeções prediais em condomínios</span></div><div><strong>200+</strong><span>laudos técnicos para condomínios</span></div></div>
   <div class="facts-links">'''+''.join(f'<a href="{a["url"]}"><b>{e(a["nav"])}</b><span>{a["nums"][0][1]} {e(a["nums"][0][0].lower())}</span></a>' for a in audiences.values())+f'''</div><a class="btn btn-line mt2" href="{U('a-durar.html')}">Conhecer a DURAR</a></div></div></div></section>
@@ -270,7 +272,7 @@ for c,key,l in cats:
     for n in l:
         s=byname[n]
         wl='<ul class="when">'+''.join(f'<li>{e(x)}</li>' for x in when[n])+'</ul>'
-        aud=[a for a in audiences.values() if any(sv==n for _,_,sv in a['situ'])]
+        aud=[audiences[x] for x in indicated[n]]
         audh=''.join(f'<a class="tag" href="{a["url"]}">{e(a["nav"])}</a>' for a in aud) or ''.join(f'<a class="tag" href="{a["url"]}">{e(a["nav"])}</a>' for a in audiences.values())
         rel=''.join(f'<a class="svc-chip" href="{svc_url(byname[m]["slug"])}"><span class="svc-ico">{byname[m]["icon"]}</span><span><b>{e(m)}</b><small>{e(c)}</small></span></a>' for m in l if m!=n)
         side=f'''<aside class="svc-side"><span class="svc-ico big">{s["icon"]}</span><p class="side-k">{e(c)}</p><p class="side-t">Indicado para</p><div class="tags">{audh}</div><a class="btn btn-light" href="{contato(n)}">Pedir proposta deste serviço</a><a class="btn btn-line" href="https://wa.me/5581999169637?text={urllib.parse.quote('Olá, vim pelo site da DURAR e quero falar sobre '+n+'.')}" target="_blank" rel="noopener">{waicon}Perguntar no WhatsApp</a></aside>'''
@@ -306,7 +308,7 @@ write('duvidas.html',body)
 
 # ---------------- Contato ----------------
 opts=''.join(f'<option>{e(s["name"])}</option>' for s in svcs)
-body=head('Solicitar proposta | DURAR Consultoria e Engenharia','Conte o que está acontecendo no prédio e receba uma proposta com o escopo adequado.',BASE+'contato.html')+page_hero([('Solicitar proposta',None)],'Conte o que está acontecendo no prédio','Com as informações certas, a proposta já vem com o escopo adequado. Se preferir, fale direto com um dos diretores.',False)+f'''
+body=head('Solicitar proposta | DURAR Consultoria e Engenharia','Conte o que está acontecendo na sua edificação e receba uma proposta com o escopo adequado.',BASE+'contato.html')+page_hero([('Solicitar proposta',None)],'Conte o que está acontecendo','Condomínio, obra, loja, galpão ou planta industrial. Com as informações certas, a proposta já vem com o escopo adequado. Se preferir, fale direto com um dos diretores.',False)+f'''
 <section class="sec contact-sec" id="formulario"><div class="wrap contact-grid">
   <div><h2 class="h2s">Fale direto com um diretor</h2>
     <div class="direct"><a href="https://wa.me/5581999169637?text=Ol%C3%A1%2C%20Felipe.%20Vim%20pelo%20site%20da%20DURAR." target="_blank" rel="noopener"><img src="/assets/felipe.jpg" alt=""><span><b>Felipe Casa Nova</b><span>WhatsApp (81) 99916-9637</span></span></a><a href="https://wa.me/5584988263450?text=Ol%C3%A1%2C%20Diego.%20Vim%20pelo%20site%20da%20DURAR." target="_blank" rel="noopener"><img src="/assets/diego.jpg" alt=""><span><b>Diego Carvalho</b><span>WhatsApp (84) 98826-3450</span></span></a></div>
@@ -324,7 +326,7 @@ body=head('Solicitar proposta | DURAR Consultoria e Engenharia','Conte o que est
       <div><label for="segmento">Você é</label><select id="segmento" name="Segmento"><option>Condomínio</option><option>Construtora</option><option>Comércio / Indústria</option><option>Administradora</option><option>Outro</option></select></div>
       <div><label for="servico">Serviço</label><select id="servico" name="Serviço"><option value="">Ainda não sei, quero orientação</option>{opts}</select></div>
       <div class="full"><label for="prazo">Quando vocês precisam decidir?</label><select id="prazo" name="Prazo da decisão"><option>Ainda sem data</option><option>Nas próximas semanas</option><option>Há uma reunião ou assembleia marcada</option><option>É urgente, há risco ou prazo vencendo</option></select></div>
-      <div class="full"><label for="mensagem">O que está acontecendo?</label><textarea id="mensagem" name="Mensagem" required placeholder="Ex.: placas de revestimento caindo na fachada do bloco B; o conselho quer saber se precisa de obra."></textarea></div>
+      <div class="full"><label for="mensagem">O que está acontecendo?</label><textarea id="mensagem" name="Mensagem" required placeholder="Ex.: revestimento caindo na fachada do bloco B, corrosão nos pilares do galpão ou infiltração na laje da loja."></textarea></div>
     </div>
     <button type="submit" class="btn btn-solid">Enviar pedido de proposta</button>
     <p class="form-status" id="formStatus" role="status"></p>
