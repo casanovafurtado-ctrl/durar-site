@@ -2,3 +2,4 @@
 # O servidor publicado é api/diretoria.mjs + api/_lib/crm-core.mjs (gerado por crm/build.mjs).
 crm/
 node_modules/
+tools/
