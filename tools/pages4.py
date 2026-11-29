@@ -1,33 +1,7 @@
 # Páginas novas: autodiagnóstico, guia antes de contratar, privacidade e cookies (executado dentro de site.py)
 
 # ---------- Autodiagnóstico ----------
-tipos=[('residencial','Condomínio ou edifício residencial','Condomínio'),('comercial','Edificação comercial, loja ou escritório','Comércio / Indústria'),('industrial','Indústria, galpão ou estrutura de infraestrutura','Comércio / Indústria'),('obra','Obra em andamento, em entrega ou parada','Construtora')]
-sinais=[('fissura','Fissuras ou trincas em paredes, vigas, pilares ou lajes','Inspeções Especializadas'),
-        ('ferrugem','Manchas de ferrugem ou ferro aparecendo no concreto','Ensaios de Desempenho e Durabilidade'),
-        ('revestimento','Revestimento da fachada soltando, estufado ou com som oco','Inspeções Especializadas'),
-        ('infiltracao','Infiltração, manchas de umidade ou mofo que voltam','Projeto de Impermeabilização'),
-        ('garantia','O prazo de garantia da construtora está perto do fim','Inspeção em Garantia'),
-        ('entrega','A obra está sendo entregue ou recebida','Recebimento de Obras'),
-        ('vizinho','Uma obra vai começar ao lado de imóveis vizinhos','Vistoria Cautelar'),
-        ('parada','A obra está parada e precisa ser retomada','Inspeção de Obras Paralisadas'),
-        ('documento','Preciso de um documento técnico para seguro, processo ou assembleia','Laudos Técnicos'),
-        ('nunca','Não vejo nada de errado, mas nunca foi feita uma inspeção completa','Inspeção Predial')]
-tipos_h=''.join(f'<label class="opt"><input type="radio" name="tipo" value="{k}" data-seg="{e(seg)}" required><span>{e(t)}</span></label>' for k,t,seg in tipos)
-sinais_h=''.join(f'<label class="opt"><input type="checkbox" name="sinal" value="{k}" data-svc="{e(sv)}" data-txt="{e(t)}"><span>{e(t)}</span></label>' for k,t,sv in sinais)
-svcmap=json.dumps({s['name']:{'url':svc_url(s['slug']),'desc':s['desc']} for s in svcs},ensure_ascii=False)
-body=head('Autodiagnóstico | DURAR Consultoria e Engenharia','Responda três perguntas e descubra qual serviço técnico o seu caso pede e com que urgência.',BASE+'autodiagnostico.html')+page_hero([('Autodiagnóstico',None)],'Descubra em um minuto o que o seu caso pede','Três perguntas rápidas sobre a edificação e o que você está vendo. No fim, você recebe uma orientação inicial e pode pedir a proposta já com o serviço indicado.',False)+f'''
-<section class="sec"><div class="wrap quiz-wrap">
-  <form class="quiz" id="quiz" novalidate>
-    <fieldset class="q-step" data-step="1"><legend><span class="q-n">1 de 3</span>Que tipo de edificação ou estrutura é?</legend><div class="opts">{tipos_h}</div><p class="q-err" hidden>Escolha uma opção para continuar.</p><div class="q-nav"><button type="button" class="btn btn-solid" data-next>Continuar</button></div></fieldset>
-    <fieldset class="q-step" data-step="2" hidden><legend><span class="q-n">2 de 3</span>O que está acontecendo? Marque tudo o que se aplica.</legend><div class="opts">{sinais_h}</div><p class="q-err" hidden>Marque pelo menos uma opção.</p><div class="q-nav"><button type="button" class="btn btn-line-dark" data-back>Voltar</button><button type="button" class="btn btn-solid" data-next>Continuar</button></div></fieldset>
-    <fieldset class="q-step" data-step="3" hidden><legend><span class="q-n">3 de 3</span>Já caiu algum material ou existe risco para quem circula no local?</legend><div class="opts two"><label class="opt"><input type="radio" name="risco" value="sim" required><span>Sim, caiu material ou há partes soltas sobre áreas de circulação</span></label><label class="opt"><input type="radio" name="risco" value="nao"><span>Não, por enquanto não há risco aparente</span></label></div><p class="q-err" hidden>Escolha uma opção.</p><div class="q-nav"><button type="button" class="btn btn-line-dark" data-back>Voltar</button><button type="button" class="btn btn-solid" data-finish>Ver resultado</button></div></fieldset>
-    <div class="q-result" id="qResult" hidden tabindex="-1"></div>
-  </form>
-  <aside class="quiz-side"><h2 class="h2s">Como usar o resultado</h2><p>O autodiagnóstico é uma orientação inicial, não substitui a vistoria. Ele ajuda você a chegar à conversa com o serviço certo em mente e a explicar o caso para quem decide.</p><p>Nenhum dado é enviado enquanto você responde. Só quando você pedir a proposta, o resumo vai para o formulário, e você revisa antes de enviar.</p></aside>
-</div></section>
-<script>window.DURAR_SVCS={svcmap};window.DURAR_CONTATO="{U('contato.html')}";</script>
-'''+foot()
-write('autodiagnostico.html',body)
+exec(open(S+'/gen/quiz5.py').read())
 
 # ---------- Antes de contratar ----------
 perguntas=[

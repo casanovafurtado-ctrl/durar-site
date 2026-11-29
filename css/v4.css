@@ -206,3 +206,31 @@
 .cookie-form .cookie-actions .btn{ flex:1 1 150px; }
 .mtrig .chev, .team summary svg, .btn svg, .arr{ flex:none; max-width:none; }
 @media (max-width:1279px){ .top-actions{ margin-left:auto; } }
+/* autodiagnóstico em cinco etapas */
+.q-prog{ height:4px; background:var(--concrete); border-radius:2px; margin-bottom:28px; overflow:hidden; }
+.q-prog i{ display:block; height:100%; width:20%; background:var(--blue); transition:width .3s; }
+.q-group{ font-weight:650; color:var(--ink); margin:6px 0 10px; text-align:left; }
+.q-group + .opts + .q-group{ margin-top:26px; }
+.q-help{ color:var(--muted); margin:-8px 0 22px; }
+.q-det{ padding:22px 0 6px; border-top:2px solid var(--ink); }
+.q-det + .q-det{ margin-top:18px; }
+.q-det h3{ font-size:1.15rem; margin-bottom:6px; }
+.q-sub{ padding:12px 0 14px; }
+.q-subt{ font-weight:600; color:var(--ink); margin:0 0 10px; text-align:left; }
+.q-sub.q-miss .q-subt{ color:#9B3324; }
+.r-urg{ border-left:4px solid #8C2F1F; background:#FBF0ED; padding:18px 22px; border-radius:0 6px 6px 0; margin-bottom:28px; }
+.r-urg h3{ margin-bottom:8px; color:#6E2416; }
+.r-urg ul, .r-hyp ul, .r-notes{ margin:0; padding-left:20px; }
+.r-urg li, .r-hyp li, .r-notes li{ margin:6px 0; text-align:left; }
+.r-lead{ color:var(--muted); margin:-4px 0 14px; text-align:left; }
+.r-hyps{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:28px; }
+.r-hyp{ padding:18px 20px; border:1px solid var(--line); border-radius:6px; }
+.r-hyp b{ display:block; color:var(--ink); margin-bottom:6px; }
+.r-hyp li{ font-size:.94rem; color:var(--text); }
+.r-path{ background:var(--ink); color:#fff; padding:22px 24px; border-radius:8px; margin-bottom:22px; }
+.r-path span{ font-size:.86rem; color:#8FD3E3; }
+.r-path b{ display:block; font-size:1.25rem; margin:4px 0 6px; font-stretch:110%; }
+.r-path p{ margin:0; color:#C9DCE2; text-align:left; }
+.r-notes{ margin:0 0 28px; color:var(--muted); }
+.r-after{ margin-top:26px; }
+@media (max-width:760px){ .r-hyps{ grid-template-columns:1fr; } }
